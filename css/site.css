@@ -89,8 +89,8 @@ a{color:inherit}
   font:700 clamp(1.05rem,1.5vw,1.4rem)/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;
   background:var(--ink);color:var(--paper);text-shadow:none !important;
 }
-.lede{max-width:44ch;font-size:clamp(.98rem,1.2vw,1.1rem);margin:0 0 .9rem}
-.proof{margin:0 0 1.3rem;font:500 clamp(.74rem,.9vw,.84rem)/1.4 var(--f-mono);color:var(--ink-2);letter-spacing:.02em}
+.lede{max-width:44ch;font-size:clamp(.98rem,1.2vw,1.1rem);margin:0 0 1.2rem}
+
 .sheet__actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:0;text-shadow:none !important}
 .sheet__actions .btn:not(.btn--solid){background:var(--paper)}
 .sheet__actions .btn:not(.btn--solid):hover{background:var(--ink)}
@@ -139,6 +139,24 @@ a{color:inherit}
 }
 @keyframes ping{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(2.6)}}
 @keyframes drop{from{opacity:0;translate:0 -18px}60%{opacity:1}to{opacity:1;translate:0 0}}
+
+/* missile strike on a clicked marker */
+.strike{position:absolute;z-index:5;width:0;height:0;pointer-events:none}
+.strike__missile{position:absolute;width:20px;height:70px;left:-10px;top:-70px;transform-origin:10px 70px;
+  filter:drop-shadow(0 0 2px var(--paper))}
+.strike__trail{position:absolute;left:-1.5px;bottom:0;width:3px;transform-origin:50% 100%;
+  background:linear-gradient(to top, rgba(74,82,72,.75), rgba(74,82,72,0));border-radius:2px}
+.strike__flash,.strike__ring{position:absolute;left:0;top:0;border-radius:50%;opacity:0}
+.strike__flash{width:120px;height:120px;margin:-60px 0 0 -60px;
+  background:radial-gradient(circle, #FFF4D6 0 12%, #F2B64A 26%, #C23B22 46%, rgba(194,59,34,0) 70%)}
+.strike__ring{width:40px;height:40px;margin:-20px 0 0 -20px;border:3px solid var(--signal)}
+.strike.is-hit .strike__flash{animation:boom .55s ease-out both}
+.strike.is-hit .strike__ring{animation:shock .8s cubic-bezier(.2,.7,.3,1) both}
+.strike.is-hit .strike__ring--2{animation-delay:.12s;border-width:2px;border-color:var(--ink)}
+@keyframes boom{0%{opacity:1;transform:scale(.15)}40%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+@keyframes shock{0%{opacity:.95;transform:scale(.4)}100%{opacity:0;transform:scale(4.5)}}
+.waypoints li.is-hit .wp-mark{transform:scale(1.35) rotate(90deg)}
+.waypoints li.is-hit b{color:var(--signal)}
 
 /* flash on the project file you jumped to */
 .op.is-arrived .op__name{animation:arrive 1.4s var(--ease)}

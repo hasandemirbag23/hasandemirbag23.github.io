@@ -28,7 +28,6 @@ T = [
     ('Fikri çalışan bir ürüne dönüştürüyorum: web, mobil ve görüntü işleme projelerini veritabanından arayüze kadar tek elden geliştiriyorum.',
      'I turn ideas into working products: web, mobile and computer vision projects, built end to end from the database to the interface.'),
     ('>Projeleri incele<', '>See the projects<'),
-    ('>4 proje · React', '>4 projects · React'),
     ('Projeleri görmek için kırmızı noktalara tıkla.', 'Click a red marker to see the project.'),
     ('<link rel="alternate" hreflang="tr" href="https://hasandemirbag.com.tr/">', '<link rel="alternate" hreflang="tr" href="https://hasandemirbag.com.tr/">'),
     (">CV'yi indir<", '>Download CV<'),

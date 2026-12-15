@@ -157,6 +157,52 @@
     history.replaceState(null, '', location.pathname + location.search);
     scrollTo(0, 0);
   }
+  const goTo = el => {
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (el.classList.contains('op')) {
+      el.classList.remove('is-arrived'); void el.offsetWidth; el.classList.add('is-arrived');
+    }
+    if (el.tabIndex < 0 && !/^(A|BUTTON|INPUT)$/.test(el.tagName)) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  };
+
+  /* ---------- clicking a map marker: a missile lands on it, then we go ---------- */
+  const sheetEl = document.querySelector('.sheet');
+  let striking = false;
+  const strike = (mark, done) => {
+    const sr = sheetEl.getBoundingClientRect(), mr = mark.getBoundingClientRect();
+    const x = mr.left + mr.width / 2 - sr.left, y = mr.top + mr.height / 2 - sr.top;
+    const dx = Math.min(sr.width * .35, 420), dy = y + 120;          // comes in from upper right
+    const ang = Math.atan2(dy, -dx) * 180 / Math.PI - 90;
+    const fx = document.createElement('div');
+    fx.className = 'strike'; fx.style.left = x + 'px'; fx.style.top = y + 'px';
+    fx.innerHTML = '<span class="strike__trail"></span><svg class="strike__missile" viewBox="0 0 16 56" aria-hidden="true">'
+      + '<path d="M8 56 C4 50 4 44 4 40 V8 H12 V40 C12 44 12 50 8 56Z" fill="#1B211C"/>'
+      + '<path d="M8 56 C5.5 52 4.6 48 4.3 45 H11.7 C11.4 48 10.5 52 8 56Z" fill="#C23B22"/>'
+      + '<path d="M4 8 L0 0 H4Z M12 8 L16 0 H12Z M6.5 8 H9.5 V0 H6.5Z" fill="#1B211C"/>'
+      + '<path d="M5 8 Q8 0 11 8Z" fill="#C98A1B"/></svg>'
+      + '<span class="strike__flash"></span><span class="strike__ring"></span><span class="strike__ring strike__ring--2"></span>';
+    sheetEl.appendChild(fx);
+    const body = fx.querySelector('.strike__missile'), trail = fx.querySelector('.strike__trail');
+    const len = Math.hypot(dx, dy);
+    body.style.rotate = ang + 'deg'; trail.style.rotate = ang + 'deg';
+    const fall = 620;
+    body.animate([{ translate: `${dx}px ${-dy}px` }, { translate: '0 0' }], { duration: fall, easing: 'cubic-bezier(.55,0,1,.6)', fill: 'forwards' });
+    trail.animate([{ translate: `${dx}px ${-dy}px`, height: '0px', opacity: .7 },
+                   { translate: '0 0', height: Math.min(len, 260) + 'px', opacity: .55 }],
+                  { duration: fall, easing: 'cubic-bezier(.55,0,1,.6)', fill: 'forwards' });
+    setTimeout(() => {
+      fx.classList.add('is-hit');
+      body.remove();
+      trail.animate([{ opacity: .55 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
+      mark.closest('li').classList.add('is-hit');
+      sheetEl.animate([{ translate: '0 0' }, { translate: '-5px 3px' }, { translate: '4px -3px' }, { translate: '-2px 2px' }, { translate: '0 0' }],
+                      { duration: 320, easing: 'ease-out' });
+    }, fall);
+    setTimeout(done, fall + 420);
+    setTimeout(() => { fx.remove(); mark.closest('li').classList.remove('is-hit'); striking = false; }, fall + 1400);
+  };
+
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
@@ -164,12 +210,12 @@
     const el = id ? document.getElementById(id) : document.body;
     if (!el) return;
     e.preventDefault();
-    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    if (el.classList.contains('op')) {
-      el.classList.remove('is-arrived'); void el.offsetWidth; el.classList.add('is-arrived');
-    }
-    if (el.tabIndex < 0 && !/^(A|BUTTON|INPUT)$/.test(el.tagName)) el.setAttribute('tabindex', '-1');
-    el.focus({ preventScroll: true });
+    const mark = a.closest('.waypoints') && a.querySelector('.wp-mark');
+    if (mark && sheetEl && !reduce && typeof sheetEl.animate === 'function') {
+      if (striking) return;
+      striking = true;
+      strike(mark, () => goTo(el));
+    } else goTo(el);
   });
 
   /* ---------- Elazığ clock ---------- */
