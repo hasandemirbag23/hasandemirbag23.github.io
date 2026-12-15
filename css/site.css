@@ -198,15 +198,14 @@ a{color:inherit}
 /* ---------- künye ---------- */
 section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
 .kunye{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem var(--gutter)}
-.kunye__head{grid-column:1 / span 4}
-.kunye__card{grid-column:5 / span 8;display:grid;grid-template-columns:auto 1fr;gap:1.75rem;align-items:start}
+.kunye__head{grid-column:1 / -1}
+.kunye__card{grid-column:1 / -1;display:grid;grid-template-columns:17rem minmax(0,46rem);gap:2.5rem;align-items:stretch}
 .kunye__intro{max-width:40ch;color:var(--ink-2);font-size:1.15rem;margin:0}
 /* portrait mounted in the dossier like an ID photo */
 .portrait{
-  width:10rem;margin:0;padding:.35rem;
-  background:var(--mat);border:1.5px solid var(--ink);transform:rotate(-1.2deg);
+  margin:0;padding:.4rem;background:var(--mat);border:1.5px solid var(--ink);
 }
-.portrait img{display:block;width:100%;height:auto;border:1px solid var(--ink);filter:saturate(.82) contrast(1.03)}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border:1px solid var(--ink);filter:saturate(.82) contrast(1.03)}
 .ledger{margin:0;border-top:1.5px solid var(--ink)}
 .ledger div{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid #A9AE9F}
 .ledger dt{font:400 .85rem/1.6 var(--f-mono);color:var(--ink-2)}
@@ -351,6 +350,7 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
   .sheet__legend{display:none}
   .waypoints li{left:var(--mx);top:var(--my)}
   .kunye__head,.kunye__card{grid-column:1 / -1}
+  .kunye__card{grid-template-columns:13rem minmax(0,1fr);gap:1.75rem}
   .op{grid-template-columns:1fr}
   .op__file{position:static}
   .kit__grid{grid-template-columns:1fr 1fr}
@@ -363,8 +363,9 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
   .figures{grid-template-columns:1fr}
   .figures li + li{padding-left:0;border-left:0}
   .ledger div{grid-template-columns:1fr;gap:.1rem}
-  .kunye__card{grid-template-columns:7.5rem 1fr;gap:1rem}
-  .portrait{width:100%;padding:.2rem}
+  .kunye__card{grid-template-columns:7.5rem 1fr;gap:1rem;align-items:start}
+  .portrait{padding:.25rem}
+  .portrait img{height:auto;aspect-ratio:4/5}
   .shot-row,.shot-row--3{grid-template-columns:1fr}
   .phones{grid-template-columns:1fr 1fr}
   .kit__grid{grid-template-columns:1fr}
