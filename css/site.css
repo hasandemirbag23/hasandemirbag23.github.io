@@ -181,6 +181,18 @@ a{color:inherit}
 .status__links a{text-decoration:none;white-space:nowrap;padding:.3rem 0;border-bottom:2px solid transparent;opacity:.75}
 .status__links a:hover,.status__links a[aria-current="true"]{opacity:1;border-color:var(--signal)}
 .nav-short{display:none}
+.status__lang{
+  margin-left:auto;font:500 .8rem/1 var(--f-mono);text-decoration:none;
+  padding:.4rem .55rem;border:1px solid #5B6557;
+}
+.status__lang:hover{border-color:var(--paper);background:var(--paper);color:var(--ink)}
+:lang(en) .shot figcaption::before,:lang(en) .route figcaption::before{content:"Annex " counter(ek) "."}
+.sheet__hint{
+  position:absolute;z-index:2;left:var(--gutter);bottom:calc(clamp(.6rem,1.5vw,1.25rem) + .85rem);margin:0;
+  display:flex;align-items:center;gap:.55rem;font-size:.85rem;font-weight:500;
+  background:var(--paper);border:1px solid var(--ink-2);padding:.4rem .65rem;
+}
+.sheet__hint .wp-mark{width:14px;height:14px;border-width:2px}
 .status__live{margin:0 0 0 auto;font-family:var(--f-mono);font-size:.8rem;white-space:nowrap}
 
 /* ---------- künye ---------- */
@@ -352,9 +364,12 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
   .register tr{display:block;padding:1rem 0;border-bottom:1px solid #A9AE9F}
   .register th,.register td{display:block;border:0;padding:.15rem 0}
   .status__live{display:none}
-  .status{gap:1rem;justify-content:center}
+  .status{gap:.8rem;justify-content:center}
   .status__mark{display:none}
-  .status__links{gap:1.1rem;font-size:.86rem}
+  .status__lang{margin-left:0}
+  .sheet__hint{left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2 * var(--gutter));font-size:.78rem}
+  .status__links{gap:.8rem;font-size:.82rem}
+  .status__lang{padding:.35rem .4rem;font-size:.74rem}
   .nav-long{display:none}
   .nav-short{display:inline}
   .sheet__actions{gap:.45rem}

@@ -1,5 +1,6 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EN = document.documentElement.lang === 'en';
 
   /* ---------- seeded value noise ---------- */
   function makeNoise(seed) {
@@ -145,7 +146,7 @@
       sheet.style.setProperty('--cy', y + 'px');
       const lat = LAT + SPAN * (.5 - y / r.height);
       const lon = LON + SPAN * 1.6 * (x / r.width - .5);
-      read.innerHTML = lat.toFixed(4) + ' K<br>' + lon.toFixed(4) + ' D';
+      read.innerHTML = lat.toFixed(4) + (EN ? ' N' : ' K') + '<br>' + lon.toFixed(4) + (EN ? ' E' : ' D');
     });
   }
 
