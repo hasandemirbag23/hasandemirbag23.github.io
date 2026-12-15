@@ -301,10 +301,15 @@ html.has-dossier{overflow:hidden}
 :lang(en) .shot figcaption::before,:lang(en) .route figcaption::before{content:"Annex " counter(ek) "."}
 .sheet__hint{
   position:absolute;z-index:2;left:var(--gutter);bottom:calc(clamp(.6rem,1.5vw,1.25rem) + .85rem);margin:0;
-  display:flex;align-items:center;gap:.55rem;font-size:.85rem;font-weight:500;
-  background:var(--paper);border:1px solid var(--ink-2);padding:.4rem .65rem;
+  display:flex;align-items:center;gap:.7rem;font-size:clamp(.9rem,1.05vw,1rem);font-weight:500;letter-spacing:.005em;
+  background:var(--ink);color:var(--paper);border-left:3px solid var(--signal);padding:.65rem 1rem .65rem .85rem;
+  box-shadow:0 8px 22px -12px rgba(0,0,0,.55);
+  animation:hint-in .7s var(--ease) 2.6s backwards;                 /* once, right after the markers land */
 }
-.sheet__hint .wp-mark{width:14px;height:14px;border-width:2px}
+.sheet__hint .wp-mark{width:18px;height:18px;border-width:2.5px}
+.sheet__hint .wp-mark::after{inset:-5px;animation:hint-ping 2.8s ease-out 3.4s infinite}
+@keyframes hint-in{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes hint-ping{0%{opacity:.9;transform:scale(.6)}55%,100%{opacity:0;transform:scale(1.9)}}
 .status__live{margin:0 0 0 auto;font-family:var(--f-mono);font-size:.8rem;white-space:nowrap}
 
 /* ---------- künye ---------- */
@@ -490,7 +495,8 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
   .status{gap:.8rem;justify-content:center}
   .status__mark{display:none}
   .status__lang{margin-left:0}
-  .sheet__hint{left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2 * var(--gutter));font-size:.78rem}
+  .sheet__hint{left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2 * var(--gutter));font-size:.8rem;padding:.5rem .7rem .5rem .6rem;gap:.5rem}
+  .sheet__hint .wp-mark{width:15px;height:15px;border-width:2px}
   .status__links{gap:.8rem;font-size:.86rem}
   .status__links li:last-child a{padding:.45rem .6rem}
   .status__lang{padding:.35rem .4rem;font-size:.74rem}
