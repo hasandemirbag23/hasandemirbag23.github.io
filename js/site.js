@@ -97,18 +97,25 @@
   const seed = (Math.random() * 1e9) | 0;
   const hero = document.querySelector('.sheet__map');
   const radio = document.querySelector('.radio__map');
-  const heroOpt = { seed, scale: 3, grid: 120, gridColor: 'rgba(78,91,59,.22)', line: '#9A7448', animate: true };
+  const heroOpt = { seed, scale: 3.2, grid: 120, gridColor: 'rgba(78,91,59,.22)', line: '#9A7448', animate: true };
   const radioOpt = { seed: seed + 7, scale: 2.6, grid: 120, gridColor: 'rgba(227,230,218,.08)', line: '#7E8A70', animate: false };
 
   const ticks = () => {
     const top = document.querySelector('.sheet__ticks--top');
+    const left = document.querySelector('.sheet__ticks--left');
     const sheet = document.querySelector('.sheet');
     if (!top || !sheet) return;
+    const r = sheet.getBoundingClientRect();
     top.innerHTML = '';
-    const w = sheet.getBoundingClientRect().width;
-    for (let x = 120, n = 0; x < w - 40; x += 120, n++) {
+    for (let x = 120, n = 0; x < r.width - 40; x += 120, n++) {
       const s = document.createElement('span'); s.style.left = (x - 20) + 'px';
       s.textContent = '39°' + String(8 + n).padStart(2, '0') + '′'; top.appendChild(s);
+    }
+    if (!left) return;
+    left.innerHTML = '';
+    for (let y = 120, n = 0; y < r.height - 40; y += 120, n++) {
+      const s = document.createElement('span'); s.style.top = (y - 20) + 'px';
+      s.textContent = '38°' + String(44 - n).padStart(2, '0') + '′'; left.appendChild(s);
     }
   };
 
@@ -140,75 +147,6 @@
       const lon = LON + SPAN * 1.6 * (x / r.width - .5);
       read.innerHTML = lat.toFixed(4) + ' K<br>' + lon.toFixed(4) + ' D';
     });
-  }
-
-  /* ---------- waypoints, route line, auto tour ---------- */
-  const wps = [...document.querySelectorAll('.wp')];
-  const hq = document.querySelector('.hq');
-  const routeLine = document.querySelector('.sheet__route-path');
-  
-  let active = -1, tour = null, touched = false;
-
-  const center = el => {
-    const r = el.getBoundingClientRect(), b = sheet.getBoundingClientRect();
-    return [r.left - b.left + r.width / 2, r.top - b.top + r.height / 2];
-  };
-  const drawRoute = i => {
-    if (!routeLine || !hq || i < 0) return;
-    const [x1, y1] = center(hq.querySelector('.hq__mark'));
-    const [x2, y2] = center(wps[i].querySelector('.wp__glyph'));
-    const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - Math.abs(x2 - x1) * .18;
-    routeLine.setAttribute('d', `M${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`);
-    const len = routeLine.getTotalLength();
-    routeLine.style.setProperty('--len', len);
-    routeLine.classList.remove('is-hidden', 'is-drawing');
-    void routeLine.getBoundingClientRect();
-    if (!reduce) routeLine.classList.add('is-drawing');
-  };
-  const activate = i => {
-    if (i === active) return;
-    wps.forEach((w, k) => {
-      const on = k === i;
-      w.classList.toggle('is-active', on);
-      const card = w.querySelector('.wp__card');
-      card.setAttribute('aria-hidden', on ? 'false' : 'true');
-      card.querySelector('.wp__open').tabIndex = on ? 0 : -1;
-    });
-    active = i;
-    if (i < 0) routeLine && routeLine.classList.add('is-hidden'); else drawRoute(i);
-  };
-  const stopTour = () => { touched = true; clearInterval(tour); tour = null; };
-
-  wps.forEach((w, i) => {
-    const mark = w.querySelector('.wp__mark');
-    w.addEventListener('pointerenter', () => { stopTour(); activate(i); });
-    mark.addEventListener('focus', () => { stopTour(); activate(i); });
-  });
-  if (sheet && wps.length) {
-    sheet.addEventListener('keydown', e => { if (e.key === 'Escape') activate(-1); });
-    addEventListener('resize', () => { if (active >= 0) drawRoute(active); });
-    const startTour = () => {
-      if (reduce || touched || tour || matchMedia('(max-width: 980px)').matches) return;
-      let k = 0; activate(0);
-      tour = setInterval(() => { k = (k + 1) % wps.length; activate(k); }, 3800);
-    };
-    setTimeout(startTour, reduce ? 0 : 1500);
-    // pause the tour while the map is off screen
-    new IntersectionObserver(([en]) => {
-      if (!en.isIntersecting) { clearInterval(tour); tour = null; }
-      else if (!touched) startTour();
-    }).observe(sheet);
-  }
-
-  /* ---------- gentle parallax of the terrain ---------- */
-  const wrap = document.querySelector('.sheet__mapwrap');
-  if (wrap && sheet && !reduce && matchMedia('(hover:hover)').matches) {
-    sheet.addEventListener('pointermove', e => {
-      const r = sheet.getBoundingClientRect();
-      const dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
-      wrap.style.transform = `translate(${(-dx * 14).toFixed(1)}px, ${(-dy * 10).toFixed(1)}px)`;
-    });
-    sheet.addEventListener('pointerleave', () => { wrap.style.transform = ''; });
   }
 
   /* ---------- Elazığ clock ---------- */

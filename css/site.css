@@ -54,114 +54,87 @@ a{color:inherit}
 .pip{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:#3E8E4A;margin-right:.5rem;vertical-align:.05em}
 .pip--amber{background:var(--amber)}
 
-/* ---------- hero: interactive operations map ---------- */
+/* ---------- hero: map sheet with waypoints ---------- */
 .sheet{
   position:relative;overflow:hidden;
-  height:clamp(38rem, calc(100svh - var(--bar)), 62rem);
+  height:clamp(36rem, calc(100svh - var(--bar)), 62rem);
   border-bottom:1.5px solid var(--ink);
 }
-.sheet__mapwrap{position:absolute;inset:-18px;transition:transform .9s var(--ease)}
 .sheet__map{position:absolute;inset:0;width:100%;height:100%}
 .sheet__map.is-revealing{animation:survey 1.8s var(--ease) both}
-@keyframes survey{from{clip-path:circle(0% at 45% 50%)}to{clip-path:circle(150% at 45% 50%)}}
+@keyframes survey{from{clip-path:circle(0% at 30% 60%)}to{clip-path:circle(150% at 30% 60%)}}
 .sheet__frame{position:absolute;inset:clamp(.6rem,1.5vw,1.25rem);border:1.5px solid var(--ink);pointer-events:none}
 .sheet__ticks{position:absolute;font:400 .68rem/1 var(--f-mono);color:var(--ink-2)}
 .sheet__ticks span{position:absolute}
 .sheet__ticks--top{left:0;right:0;top:-1.05rem}
+.sheet__ticks--left{top:0;bottom:0;left:-.2rem}
+.sheet__ticks--left span{transform:translateX(-100%) rotate(-90deg);transform-origin:right center}
 
-/* left legend panel */
-.sheet__panel{
-  position:absolute;z-index:3;left:var(--gutter);top:50%;transform:translateY(-50%);
-  width:min(36rem, 40%);padding:clamp(1.25rem,2.4vw,2.25rem);
-  background:var(--paper);border:1.5px solid var(--ink);
-  box-shadow:8px 8px 0 var(--ink);
+.sheet__legend{
+  position:absolute;z-index:2;left:var(--gutter);top:clamp(2rem,5vh,3rem);margin:0;
+  font:400 .76rem/1.55 var(--f-mono);color:var(--ink-2);
+  background:var(--paper);padding:.4rem .6rem;border:1px solid var(--ink-2);
 }
-.name{margin:0;font:800 clamp(2.4rem, min(4.6vw, 8.5vh), 4.6rem)/.95 var(--f-display);text-transform:uppercase}
+
+.sheet__title{
+  position:absolute;z-index:2;left:var(--gutter);bottom:clamp(2.25rem,6vh,4rem);
+  width:min(40rem, 46%);
+}
+.sheet__title > *{text-shadow:0 0 3px var(--paper),0 0 6px var(--paper),0 0 12px var(--paper)}
+.name{margin:0;font:800 clamp(2.6rem, min(5.6vw, 9vh), 5.5rem)/.95 var(--f-display);text-transform:uppercase}
 .name span{display:block}
 .role{
-  display:inline-block;margin:.85rem 0 1.1rem;padding:.35rem .65rem .3rem;
+  display:inline-block;margin:.9rem 0 1.1rem;padding:.35rem .65rem .3rem;
   font:700 clamp(1.05rem,1.5vw,1.4rem)/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;
-  background:var(--ink);color:var(--paper);
+  background:var(--ink);color:var(--paper);text-shadow:none !important;
 }
-.lede{max-width:44ch;font-size:clamp(.98rem,1.15vw,1.08rem);margin:0 0 1.1rem}
-.sheet__actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:0 0 1rem}
-.sheet__state{margin:0;font-size:.9rem;font-weight:500}
+.lede{max-width:44ch;font-size:clamp(.98rem,1.2vw,1.1rem);margin:0 0 1.2rem}
+.sheet__actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:0;text-shadow:none !important}
+.sheet__actions .btn:not(.btn--solid){background:var(--paper)}
+.sheet__actions .btn:not(.btn--solid):hover{background:var(--ink)}
 
-/* HQ marker */
-.hq{
-  position:absolute;z-index:2;left:var(--x);top:var(--y);
-  display:flex;align-items:center;gap:.45rem;transform:translate(-50%,-50%);
-  font:500 .78rem/1 var(--f-mono);color:var(--ink);
-  text-shadow:0 0 3px var(--paper),0 0 6px var(--paper);
+/* waypoints: red dots that jump to the project files */
+.waypoints{list-style:none;margin:0;padding:0;position:absolute;inset:0;pointer-events:none}
+.waypoints li{position:absolute;left:var(--x);top:var(--y);z-index:3}
+.waypoints a{
+  pointer-events:auto;display:flex;align-items:center;gap:.6rem;text-decoration:none;
+  transform:translate(-12px,-50%);padding:.3rem .4rem .3rem 0;white-space:nowrap;
 }
-.hq__mark{width:14px;height:14px;background:var(--ink);transform:rotate(45deg)}
+.wp-mark{
+  position:relative;width:24px;height:24px;flex:none;border-radius:50%;
+  background:conic-gradient(from 45deg, var(--signal) 0 25%, transparent 0 50%, var(--signal) 0 75%, transparent 0);
+  border:2.5px solid var(--signal);
+  transition:transform .45s var(--ease);
+}
+.wp-mark::after{
+  content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid var(--signal);
+  opacity:0;transform:scale(.6);transition:opacity .3s, transform .45s var(--ease);
+}
+.wp-text{display:flex;flex-direction:column;gap:.15rem;text-shadow:0 0 2px var(--paper),0 0 5px var(--paper),0 0 9px var(--paper)}
+.wp-text b{font:800 1.3rem/1 var(--f-display);text-transform:uppercase;transition:color .2s}
+.wp-text small{font-size:.8rem;color:var(--ink-2)}
+.waypoints a:hover .wp-mark,.waypoints a:focus-visible .wp-mark{transform:rotate(90deg) scale(1.15)}
+.waypoints a:hover .wp-mark::after,.waypoints a:focus-visible .wp-mark::after{opacity:1;transform:none}
+.waypoints a:hover b,.waypoints a:focus-visible b{color:var(--signal)}
+.waypoints a:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.waypoints__minor .wp-mark{width:14px;height:14px;border-width:2px}
+.waypoints__minor a{transform:translate(-7px,-50%)}
+.waypoints__minor .wp-text b{font-size:1rem}
 
-/* route line */
-.sheet__route{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
-.sheet__route-path{fill:none;stroke:var(--signal);stroke-width:2.5;stroke-dasharray:10 8;stroke-linecap:round}
-.sheet__route-path.is-drawing{animation:route-draw .9s var(--ease) both}
-@keyframes route-draw{from{stroke-dashoffset:var(--len,800);opacity:.2}to{stroke-dashoffset:0;opacity:1}}
-.sheet__route-path.is-hidden{opacity:0}
+/* markers land one after another, once, after the map is drawn */
+.waypoints li{animation:drop .5s var(--ease) both}
+.waypoints li:nth-child(1){animation-delay:.9s}
+.waypoints li:nth-child(2){animation-delay:1.05s}
+.waypoints li:nth-child(3){animation-delay:1.2s}
+.waypoints li:nth-child(4){animation-delay:1.35s}
+.waypoints li:nth-child(5){animation-delay:1.5s}
+.waypoints li:nth-child(6){animation-delay:1.6s}
+.waypoints li:nth-child(7){animation-delay:1.7s}
+@keyframes drop{from{opacity:0;translate:0 -10px}to{opacity:1;translate:0 0}}
 
-/* waypoints */
-.wps{list-style:none;margin:0;padding:0}
-.wp{position:absolute;z-index:4;left:var(--x);top:var(--y);width:0;height:0}
-.wp.is-active{z-index:6}
-.wp__mark{
-  position:absolute;left:0;top:0;transform:translate(-14px,-50%);
-  display:flex;align-items:center;gap:.6rem;text-decoration:none;white-space:nowrap;
-}
-.wp__glyph{
-  position:relative;width:28px;height:28px;flex:none;border-radius:50%;
-  border:2.5px solid var(--signal);background:var(--paper);
-  transition:transform .4s var(--ease), background .3s;
-}
-.wp__glyph::before,.wp__glyph::after{content:"";position:absolute;background:var(--signal)}
-.wp__glyph::before{left:50%;top:-9px;bottom:-9px;width:2px;margin-left:-1px}
-.wp__glyph::after{top:50%;left:-9px;right:-9px;height:2px;margin-top:-1px}
-.wp__label{
-  font:800 1.3rem/1 var(--f-display);text-transform:uppercase;
-  padding:.3rem .5rem .25rem;background:var(--paper);border:1.5px solid var(--ink);
-  transition:background .25s,color .25s;
-}
-.wp.is-active .wp__glyph{transform:rotate(45deg) scale(1.15);background:var(--signal)}
-.wp.is-active .wp__label{background:var(--ink);color:var(--paper)}
-.wp__mark:focus-visible{outline:none}
-.wp__mark:focus-visible .wp__label{outline:2px solid var(--signal);outline-offset:3px}
-
-/* the one thing that pulses: active marker's ring */
-.wp.is-active .wp__glyph{box-shadow:0 0 0 0 rgba(194,59,34,.55);animation:ping 1.6s ease-out infinite}
-@keyframes ping{to{box-shadow:0 0 0 16px rgba(194,59,34,0)}}
-
-.wp__card{
-  position:absolute;width:17.5rem;padding:.75rem;background:var(--paper);
-  border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);
-  opacity:0;visibility:hidden;transform:translateY(6px) scale(.98);
-  transition:opacity .25s, transform .35s var(--ease), visibility 0s .35s;
-}
-.wp.is-active .wp__card{opacity:1;visibility:visible;transform:none;transition:opacity .25s, transform .35s var(--ease)}
-.wp__card--br{left:-14px;top:2.4rem}
-.wp__card--bl{right:-14px;top:2.4rem}
-.wp__card--tr{left:-14px;bottom:2.4rem}
-.wp__card--tl{right:-14px;bottom:2.4rem}
-.wp__card--l{right:2.4rem;top:-10rem}
-.wp__img{display:block;aspect-ratio:16/9;overflow:hidden;border:1.5px solid var(--ink);background:var(--ink);margin-bottom:.65rem}
-.wp__img img{width:100%;height:100%;object-fit:cover}
-.wp__img svg{width:100%;height:100%;display:block;background:var(--paper-2)}
-.wp__name{display:block;font:800 1.35rem/1 var(--f-display);text-transform:uppercase;margin-bottom:.3rem}
-.wp__what{display:block;font-size:.9rem;line-height:1.45}
-.wp__state{display:block;font-size:.8rem;color:var(--ink-2);margin:.35rem 0 .7rem}
-.wp__open{display:inline-block;font:500 .88rem/1 var(--f-body);padding:.55rem .8rem;background:var(--ink);color:var(--paper);text-decoration:none}
-.wp__open:hover{background:var(--signal)}
-
-.sheet__hint,.sheet__more{
-  position:absolute;z-index:3;margin:0;font-size:.85rem;
-  background:var(--paper);border:1px solid var(--ink-2);padding:.35rem .6rem;
-}
-.sheet__hint{right:calc(var(--gutter) + .25rem);bottom:calc(clamp(.6rem,1.5vw,1.25rem) + .9rem);font-family:var(--f-mono);font-size:.75rem;color:var(--ink-2)}
-.sheet__more{left:var(--gutter);bottom:calc(clamp(.6rem,1.5vw,1.25rem) + .9rem)}
-.sheet__more a{text-underline-offset:3px}
-.sheet__more a:hover{color:var(--signal)}
+/* flash on the project file you jumped to */
+.op:target .op__name{animation:arrive 1.4s var(--ease)}
+@keyframes arrive{0%,30%{color:var(--signal)}100%{color:inherit}}
 
 /* ---------- project index ---------- */
 .index{display:none;padding:clamp(1.5rem,3.5vh,2.25rem) var(--gutter) clamp(2rem,5vh,3rem);border-bottom:1.5px solid var(--ink)}
@@ -343,9 +316,9 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
   .kunye{grid-template-columns:1fr}
   .index{display:block}
   .index__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sheet{height:auto;padding:4rem var(--gutter) 3rem}
-  .sheet__panel{position:relative;left:auto;top:auto;transform:none;width:auto;max-width:36rem}
-  .wps,.hq,.sheet__route,.sheet__hint,.sheet__more{display:none}
+  .sheet{height:auto;min-height:0;padding:7rem var(--gutter) 3rem}
+  .sheet__title{position:relative;left:auto;bottom:auto;width:auto;max-width:38rem}
+  .waypoints,.sheet__legend{display:none}
   .kunye__head,.ledger{grid-column:1 / -1}
   .op{grid-template-columns:1fr}
   .op__file{position:static}

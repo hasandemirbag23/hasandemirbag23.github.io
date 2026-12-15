@@ -23,12 +23,12 @@
 <body>
 <a class="skip" href="#kunye">İçeriğe geç</a>
 
-<!-- ============ HERO: interactive operations map ============ -->
+<!-- ============ HERO: map sheet with project waypoints ============ -->
 <header class="sheet" id="harita">
-  <div class="sheet__mapwrap" aria-hidden="true"><canvas class="sheet__map"></canvas></div>
-  <svg class="sheet__route" aria-hidden="true"><path class="sheet__route-path" d=""/></svg>
+  <canvas class="sheet__map" aria-hidden="true"></canvas>
   <div class="sheet__frame" aria-hidden="true">
     <div class="sheet__ticks sheet__ticks--top"></div>
+    <div class="sheet__ticks sheet__ticks--left"></div>
   </div>
   <div class="crosshair" aria-hidden="true">
     <div class="crosshair__h"></div><div class="crosshair__v"></div>
@@ -36,65 +36,28 @@
     <output class="crosshair__read">38.6810 K<br>39.2264 D</output>
   </div>
 
-  <div class="sheet__panel">
-    <h1 class="name">Hasan Hüseyin <span>Demirbağ</span></h1>
+  <p class="sheet__legend">Pafta: Elazığ<br>Ölçek 1:25 000<br>Eş yükselti aralığı 10 m</p>
+
+  <div class="sheet__title">
+    <h1 class="name"><span>Hasan Hüseyin</span><span>Demirbağ</span></h1>
     <p class="role">Full Stack Developer</p>
     <p class="lede">Web, mobil ve bilgisayarlı görü projelerini veriden arayüze kadar uçtan uca geliştiriyorum. Fırat Üniversitesi Yazılım Mühendisliği son sınıf öğrencisiyim.</p>
     <p class="sheet__actions">
-      <a class="btn btn--solid" href="#irtibat">İletişime geç</a>
+      <a class="btn btn--solid" href="#harekat">Projeleri incele</a>
       <a class="btn" href="assets/Hasan_Huseyin_Demirbag_CV.pdf" download>CV'yi indir</a>
-      <a class="btn" href="https://github.com/hasandemirbag23" rel="noopener" target="_blank">GitHub</a>
+      <a class="btn" href="#irtibat">İletişime geç</a>
     </p>
-    <p class="sheet__state"><span class="pip"></span>Staj ve iş birliğine açık</p>
   </div>
 
-  <span class="hq" aria-hidden="true" style="--x:51%;--y:52%"><span class="hq__mark"></span>Elazığ</span>
-
-  <ol class="wps" aria-label="Haritadaki projeler: üzerine gel ya da seç">
-    <li class="wp" data-target="saha" style="--x:58%;--y:22%">
-      <a class="wp__mark" href="#saha"><span class="wp__glyph" aria-hidden="true"></span><span class="wp__label">SAHA</span></a>
-      <div class="wp__card wp__card--br" aria-hidden="true">
-        <span class="wp__img"><img src="assets/saha/saha-kapak.jpg" alt="" width="1600" height="1000" loading="lazy"></span>
-        <span class="wp__name">SAHA</span>
-        <span class="wp__what">Halı saha videosundan yapay zeka ile oyuncu takibi. 10 maçta sınandı.</span>
-        <span class="wp__state">TÜBİTAK 2209-A başvurusu</span>
-        <a class="wp__open" href="#saha" tabindex="-1">Dosyayı aç</a>
-      </div>
-    </li>
-    <li class="wp" data-target="roadwatch" style="--x:85%;--y:15%">
-      <a class="wp__mark" href="#roadwatch"><span class="wp__glyph" aria-hidden="true"></span><span class="wp__label">RoadWatch</span></a>
-      <div class="wp__card wp__card--bl" aria-hidden="true">
-        <span class="wp__img"><svg viewBox="0 0 320 200" aria-hidden="true"><path class="route__road" d="M-10 170 C 60 165, 80 60, 150 75 S 240 175, 330 40"/><path class="route__lane" d="M-10 170 C 60 165, 80 60, 150 75 S 240 175, 330 40"/><rect x="48" y="138" width="22" height="22" class="sev sev--1"/><rect x="128" y="62" width="22" height="22" class="sev sev--3"/><rect x="215" y="118" width="22" height="22" class="sev sev--2"/><rect x="282" y="58" width="22" height="22" class="sev sev--3"/></svg></span>
-        <span class="wp__name">RoadWatch</span>
-        <span class="wp__what">Yol hasarlarını YOLO ile bulup GPS ile haritaya işleyen sistem.</span>
-        <span class="wp__state"><span class="pip pip--amber"></span>Bitirme projesi, sürüyor</span>
-        <a class="wp__open" href="#roadwatch" tabindex="-1">Dosyayı aç</a>
-      </div>
-    </li>
-    <li class="wp" data-target="tabu" style="--x:62%;--y:79%">
-      <a class="wp__mark" href="#tabu"><span class="wp__glyph" aria-hidden="true"></span><span class="wp__label">Tabu Okulu</span></a>
-      <div class="wp__card wp__card--tr" aria-hidden="true">
-        <span class="wp__img"><img src="assets/tabu/tabu-kapak.jpg" alt="" width="1380" height="862" loading="lazy"></span>
-        <span class="wp__name">Tabu Okulu</span>
-        <span class="wp__what">Müfredata uygun eğitsel kelime oyunu: 16 ders, 9 000+ kart.</span>
-        <span class="wp__state"><span class="pip"></span>Google Play'de yayında</span>
-        <a class="wp__open" href="#tabu" tabindex="-1">Dosyayı aç</a>
-      </div>
-    </li>
-    <li class="wp" data-target="buro" style="--x:89%;--y:58%">
-      <a class="wp__mark" href="#buro"><span class="wp__glyph" aria-hidden="true"></span><span class="wp__label">BÜRO 06</span></a>
-      <div class="wp__card wp__card--l" aria-hidden="true">
-        <span class="wp__img"><img src="assets/buro/olay-yeri-960.jpg" alt="" width="960" height="540" loading="lazy"></span>
-        <span class="wp__name">BÜRO 06</span>
-        <span class="wp__what">Ankara'da geçen 3B polisiye soruşturma oyunu. Godot 4 ile.</span>
-        <span class="wp__state"><span class="pip pip--amber"></span>Geliştiriliyor</span>
-        <a class="wp__open" href="#buro" tabindex="-1">Dosyayı aç</a>
-      </div>
-    </li>
+  <ol class="waypoints" aria-label="Haritadaki projeler">
+    <li style="--x:64%;--y:24%"><a href="#saha"><span class="wp-mark"></span><span class="wp-text"><b>SAHA</b><small>Yapay zeka ile oyuncu takibi</small></span></a></li>
+    <li style="--x:83%;--y:38%"><a href="#roadwatch"><span class="wp-mark"></span><span class="wp-text"><b>RoadWatch</b><small>Yol hasarı tespiti</small></span></a></li>
+    <li style="--x:60%;--y:60%"><a href="#tabu"><span class="wp-mark"></span><span class="wp-text"><b>Tabu Okulu</b><small>Google Play'de yayında</small></span></a></li>
+    <li style="--x:80%;--y:74%"><a href="#buro"><span class="wp-mark"></span><span class="wp-text"><b>BÜRO 06</b><small>3B polisiye oyun</small></span></a></li>
+    <li class="waypoints__minor" style="--x:92%;--y:16%"><a href="#diger"><span class="wp-mark"></span><span class="wp-text"><b>Defter</b></span></a></li>
+    <li class="waypoints__minor" style="--x:72%;--y:88%"><a href="#diger"><span class="wp-mark"></span><span class="wp-text"><b>CampusConnect</b></span></a></li>
+    <li class="waypoints__minor" style="--x:49%;--y:80%"><a href="#diger"><span class="wp-mark"></span><span class="wp-text"><b>Solunum risk</b></span></a></li>
   </ol>
-
-  <p class="sheet__hint" aria-hidden="true">Noktaların üzerine gel, dosyayı aç.</p>
-  <p class="sheet__more">Diğer dosyalar: <a href="#diger">Defter</a>, <a href="#diger">CampusConnect</a>, <a href="#diger">Solunum risk analizi</a></p>
 </header>
 
 <section class="index" id="dizin" aria-labelledby="index-h">
