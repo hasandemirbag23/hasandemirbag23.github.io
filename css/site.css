@@ -2,6 +2,7 @@
 :root{
   --paper:#E3E6DA;      /* map sheet */
   --paper-2:#D5D9CA;    /* fold / panel */
+  --mat:#ECEEE6;        /* photo mount */
   --ink:#1B211C;        /* print black, green-tinted */
   --ink-2:#4A5248;      /* secondary text */
   --olive:#4E5B3B;      /* vegetation / structure */
@@ -200,7 +201,7 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
 .figures span{display:block;max-width:26ch;color:var(--ink-2);margin-top:.4rem}
 
 /* ---------- operations ---------- */
-.ops{background:var(--paper-2);border-top:1.5px solid var(--ink)}
+.ops{border-top:1.5px solid var(--ink)}
 .ops__intro{max-width:52ch;color:var(--ink-2);margin:0 0 clamp(3rem,6vw,5rem);font-size:1.15rem}
 .op{
   display:grid;grid-template-columns:minmax(16rem,4fr) 8fr;gap:clamp(2rem,5vw,5rem);
@@ -222,22 +223,29 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
 .op__body > p{max-width:62ch;margin:0 0 1.1rem}
 .op__body > p:first-child{font-size:1.2rem;line-height:1.55}
 
-.shot{margin:1.5rem 0 0}
-.shot img,.shot video{width:100%;height:auto;display:block;border:1.5px solid var(--ink);background:var(--ink)}
-.shot figcaption{font-size:.85rem;color:var(--ink-2);margin-top:.5rem}
+.op{counter-reset:ek}
+.shot,.route{counter-increment:ek}
+/* screenshots are mounted like attachments in a case file */
+.shot{margin:1.5rem 0 0;padding:.6rem .6rem .7rem;background:var(--mat);border:1.5px solid var(--ink)}
+.shot img,.shot video{width:100%;height:auto;display:block;border:1px solid var(--ink);background:var(--ink)}
+.shot figcaption,.route figcaption{font-size:.85rem;line-height:1.5;color:var(--ink-2);margin-top:.6rem}
+.shot figcaption::before,.route figcaption::before{
+  content:"Ek " counter(ek) ".";margin-right:.5rem;display:inline-block;
+  font:500 .78rem/1 var(--f-mono);color:var(--ink);padding:.2rem .35rem;border:1px solid currentColor;
+}
+.shot-row .shot{margin-top:1.25rem}
 .shot-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
 .shot-row--3{grid-template-columns:repeat(3,1fr)}
 .shot-row .shot img,.shot-row .shot video{aspect-ratio:16/10;object-fit:cover}
 
 /* roadwatch schematic */
-.route{margin:1.5rem 0 0;border:1.5px solid var(--ink);background:var(--paper);padding:1rem}
+.route{margin:1.5rem 0 0;border:1.5px solid var(--ink);background:var(--mat);padding:1rem}
 .route svg{width:100%;height:auto;display:block}
 .route__road,.tile .route__road{fill:none;stroke:var(--ink);stroke-width:22;stroke-linecap:round}
 .route__lane,.tile .route__lane{fill:none;stroke:var(--paper);stroke-width:2;stroke-dasharray:12 12}
 .route .sev,.tile .sev{fill:rgba(227,230,218,.25);stroke-width:3}
 .sev--1{stroke:var(--olive)}.sev--2{stroke:var(--amber)}.sev--3{stroke:var(--signal)}
 .route text{font:500 13px var(--f-mono);fill:var(--ink);text-anchor:middle}
-.route figcaption{font-size:.85rem;color:var(--ink-2);margin-top:.6rem}
 .route__hits g{opacity:0;transition:opacity .3s}
 .route.is-on .route__hits g{opacity:1}
 .route.is-on .route__hits g:nth-child(2){transition-delay:.25s}
@@ -246,8 +254,8 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
 .route.is-on .route__hits g:nth-child(5){transition-delay:1s}
 
 /* tabu phones */
-.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.75rem;align-items:start}
-.phones img{border:1.5px solid var(--ink);border-radius:14px}
+.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;align-items:start;padding:.4rem .4rem 0}
+.phones img{border:1px solid var(--ink);border-radius:14px}
 .phones img:nth-child(even){margin-top:2.5rem}
 
 /* büro: night chapter, bleeds full width */
@@ -258,7 +266,9 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
 }
 .op--night .op__meta div{border-color:#3A4239}
 .op--night .op__meta dt,.op--night .shot figcaption{color:#9AA394}
+.op--night .shot{background:var(--night-2);border-color:#3A4239}
 .op--night .shot img,.op--night .shot video{border-color:#3A4239}
+.op--night .shot figcaption::before{color:var(--night-ink)}
 .op--night .btn:hover{background:var(--night-ink);color:var(--night)}
 
 /* register */
