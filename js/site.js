@@ -90,10 +90,8 @@
       ctx.globalAlpha = 1;
     };
 
-    if (reduce || !opt.animate) { levels.forEach((_, k) => paint(k)); return; }
-    let k = 0;
-    const step = () => { paint(k++); if (k < levels.length) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
+    levels.forEach((_, k) => paint(k));
+    if (opt.animate && !reduce) canvas.classList.add('is-revealing');
   }
 
   const seed = (Math.random() * 1e9) | 0;

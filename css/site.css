@@ -56,12 +56,14 @@ a{color:inherit}
 
 /* ---------- hero sheet ---------- */
 .sheet{
-  position:relative;min-height:min(100svh, 62rem);overflow:hidden;
+  position:relative;min-height:min(calc(100svh - var(--bar)), 62rem);overflow:hidden;
   display:grid;grid-template-columns:repeat(12,1fr);
   padding:var(--gutter);
   border-bottom:1.5px solid var(--ink);
 }
 .sheet__map{position:absolute;inset:0;width:100%;height:100%}
+.sheet__map.is-revealing{animation:survey 1.6s var(--ease) both}
+@keyframes survey{from{clip-path:circle(0% at 70% 45%)}to{clip-path:circle(150% at 70% 45%)}}
 .sheet__frame{position:absolute;inset:clamp(.6rem,1.5vw,1.25rem);border:1.5px solid var(--ink);pointer-events:none}
 .sheet__ticks{position:absolute;font:400 .68rem/1 var(--f-mono);color:var(--ink-2)}
 .sheet__ticks span{position:absolute}
@@ -82,7 +84,7 @@ a{color:inherit}
 }
 .name{
   margin:0;font-family:var(--f-display);font-weight:800;
-  font-size:clamp(3.6rem, 11vw, 10.5rem);line-height:.96;
+  font-size:clamp(3.6rem, min(11vw, 14.5vh), 10.5rem);line-height:.96;
   text-transform:uppercase;letter-spacing:-.015em;
 }
 .name span{display:block;background:var(--paper);width:fit-content;padding:0 .08em}
