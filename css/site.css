@@ -158,6 +158,61 @@ a{color:inherit}
 .waypoints li.is-hit .wp-mark{transform:scale(1.35) rotate(90deg)}
 .waypoints li.is-hit b{color:var(--signal)}
 
+/* effects layer, zoom onto the struck point while a dossier is open */
+.sheet__fx{position:absolute;inset:0;z-index:4;pointer-events:none}
+.sheet__map,.waypoints,.sheet__fx{transform-origin:0 0;transition:transform 1.3s var(--ease)}
+.sheet.is-zoomed .sheet__map,.sheet.is-zoomed .waypoints,.sheet.is-zoomed .sheet__fx{transform:var(--zoom)}
+.sheet__title,.sheet__hint,.sheet__frame{transition:opacity .45s}
+.sheet.is-zoomed .sheet__title,.sheet.is-zoomed .sheet__hint,.sheet.is-zoomed .sheet__frame{opacity:0}
+.scorch{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;opacity:0;transition:opacity .8s;
+  background:radial-gradient(circle, rgba(27,33,28,.7) 0 14%, rgba(58,44,30,.45) 34%, rgba(27,33,28,.12) 58%, rgba(27,33,28,0) 72%)}
+.scorch.is-on{opacity:1}
+
+/* smoke canvas sits over everything for its few seconds */
+.smoke{position:fixed;inset:0;width:100vw;height:100vh;z-index:70;pointer-events:none}
+
+/* project dossier */
+html.has-dossier{overflow:hidden}
+.dossier{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:1fr minmax(0,46rem);opacity:0;transition:opacity .5s var(--ease)}
+.dossier[hidden]{display:none}
+.dossier.is-open{opacity:1}
+.dossier__scene{cursor:zoom-out;background:radial-gradient(ellipse 70% 60% at 50% 52%, rgba(20,25,20,0) 35%, rgba(20,25,20,.5) 100%)}
+.dossier__panel{
+  position:relative;margin:clamp(.75rem,1.6vw,1.25rem);margin-left:0;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--mat);border:1.5px solid var(--ink);box-shadow:0 30px 70px -25px rgba(0,0,0,.55);
+  padding:clamp(1.25rem,2.6vw,2.25rem);transform:translateX(2.5rem);transition:transform .8s var(--ease);
+}
+.dossier.is-open .dossier__panel{transform:none}
+.dossier__head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.dossier__kicker{margin:0 0 .55rem;font:500 .78rem/1 var(--f-mono);color:var(--signal);letter-spacing:.08em}
+.dossier__title{margin:0;font:800 clamp(2.4rem,4.4vw,3.75rem)/.9 var(--f-display);text-transform:uppercase}
+.dossier__close{flex:none;font:500 .95rem/1 var(--f-body);background:var(--ink);color:var(--paper);border:0;padding:.75rem 1.05rem;cursor:pointer}
+.dossier__close:hover{background:var(--signal)}
+.dossier__what{margin:.9rem 0 1.4rem;font-weight:500;font-size:1.12rem;max-width:42ch}
+.dossier__stage{position:relative;height:clamp(14rem,42vh,25rem);overflow:hidden;background:var(--night);border:1.5px solid var(--ink);transition:height .35s var(--ease)}
+.dossier__stage.is-tall{height:clamp(20rem,64vh,38rem)}
+.dossier__stage > img,.dossier__stage > video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.dossier__stage > .dossier__svg{position:absolute;inset:0;background:var(--mat)}
+.dossier__svg{margin:0;border:0;width:100%;height:100%;display:grid;place-items:center}
+.dossier__cap{margin:.55rem 0 0;font:400 .8rem/1.45 var(--f-mono);color:var(--ink-2);min-height:1.2em}
+.dossier__thumbs{display:flex;gap:.5rem;margin:.7rem 0 0;overflow-x:auto;padding-bottom:.25rem;scrollbar-width:thin}
+.dossier__thumbs button{flex:none;width:4.75rem;height:3.25rem;padding:0;border:2px solid transparent;background:var(--paper-2);cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s;font:500 1.1rem/1 var(--f-mono);color:var(--ink)}
+.dossier__thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.dossier__thumbs button[aria-selected="true"],.dossier__thumbs button:hover{opacity:1;border-color:var(--signal)}
+.dossier__text{margin-top:1.6rem}
+.dossier__text p{margin:0 0 1rem;max-width:62ch}
+.dossier__facts{margin-top:1.4rem}
+.dossier__actions{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center}
+.dossier__goto{font-weight:500;color:var(--ink);text-underline-offset:.22em}
+.dossier__goto:hover{color:var(--signal)}
+@media (max-width:980px){
+  .dossier{grid-template-columns:1fr}
+  .dossier__scene{display:none}
+  .dossier__panel{margin:0;border:0;transform:translateY(1.5rem)}
+  .dossier__head{padding-right:5.5rem}
+  .dossier__close{position:fixed;top:.75rem;right:.75rem;z-index:2}
+}
+
 /* flash on the project file you jumped to */
 .op.is-arrived .op__name{animation:arrive 1.4s var(--ease)}
 [tabindex="-1"]:focus{outline:none}

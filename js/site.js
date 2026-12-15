@@ -166,8 +166,237 @@
     el.focus({ preventScroll: true });
   };
 
+  /* ---------- smoke: soft noise sprites bloom out of the impact, cover the screen, then thin out ---------- */
+  let sprites = null;
+  const makeSprites = () => {
+    const out = [], S = 160;
+    const tones = [[52, 57, 51, 96, 102, 94], [70, 75, 68, 128, 133, 124], [150, 154, 144, 205, 208, 198], [176, 179, 170, 226, 228, 220]];
+    tones.forEach((t, k) => {
+      const c = document.createElement('canvas'); c.width = c.height = S;
+      const g = c.getContext('2d'), img = g.createImageData(S, S), d = img.data;
+      const nz = makeNoise(4100 + k * 131), sh = makeNoise(7300 + k * 57);
+      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+        const dx = x / S * 2 - 1, dy = y / S * 2 - 1, r = Math.hypot(dx, dy), i = (y * S + x) * 4;
+        if (r >= 1) { d[i + 3] = 0; continue; }
+        const n = nz(x / 30 + k * 9, y / 30), m = sh(x / 22, y / 22 + k * 5);
+        const a = Math.max(0, Math.min(1, (n - .2) * 2)) * Math.pow(1 - r, 1.35);
+        d[i] = t[0] + (t[3] - t[0]) * m; d[i + 1] = t[1] + (t[4] - t[1]) * m; d[i + 2] = t[2] + (t[5] - t[2]) * m;
+        d[i + 3] = a * 255;
+      }
+      g.putImageData(img, 0, 0); out.push(c);
+    });
+    return out;
+  };
+
+  const smoke = (sx, sy, onCovered) => {
+    sprites = sprites || makeSprites();
+    const sr = sheetEl.getBoundingClientRect();
+    const cx = sr.left + sx, cy = sr.top + sy;
+    const W = innerWidth, H = innerHeight, Q = .5;                      // half resolution: smoke is soft anyway
+    const cv = document.createElement('canvas');
+    cv.className = 'smoke'; cv.width = Math.ceil(W * Q); cv.height = Math.ceil(H * Q);
+    document.body.appendChild(cv);
+    const g = cv.getContext('2d');
+    const far = Math.max(Math.hypot(cx, cy), Math.hypot(W - cx, cy), Math.hypot(cx, H - cy), Math.hypot(W - cx, H - cy));
+    const R = Math.hypot(W, H);
+    const parts = [];
+    for (let i = 0; i < 64; i++) {
+      const ang = Math.random() * Math.PI * 2, core = i < 22;
+      parts.push({
+        ang, dist: far * (core ? .15 + Math.random() * .4 : .45 + Math.random() * .75),
+        s0: R * (core ? .05 : .03) * (1 + Math.random()), s1: R * (core ? .32 : .26) * (.7 + Math.random() * .6),
+        rot: Math.random() * 6.28, vr: (Math.random() - .5) * .9, lift: 30 + Math.random() * 60,
+        spr: sprites[core ? (Math.random() * 2) | 0 : 1 + ((Math.random() * 3) | 0)],
+        delay: core ? Math.random() * .08 : .04 + Math.random() * .3, peak: core ? .95 : .55 + Math.random() * .35,
+      });
+    }
+    const T0 = performance.now(), COVER = .85, END = 3.1;
+    let covered = false;
+    const ease = (t, tau) => 1 - Math.exp(-t / tau);
+    const frame = now => {
+      const t = (now - T0) / 1000;
+      g.setTransform(Q, 0, 0, Q, 0, 0);
+      g.clearRect(0, 0, W, H);
+      const out = t < 1.15 ? 1 : Math.max(0, 1 - (t - 1.15) / (END - 1.15));
+      // flat veil so no gap is left while the dossier swaps in underneath
+      const veil = Math.min(1, t / COVER) * out;
+      if (veil > 0) {
+        const vg = g.createRadialGradient(cx, cy, 0, cx, cy, far * 1.1 * ease(t, .35) + 1);
+        vg.addColorStop(0, `rgba(96,101,93,${.92 * veil})`);
+        vg.addColorStop(.75, `rgba(140,145,135,${.85 * veil})`);
+        vg.addColorStop(1, `rgba(170,174,164,${.55 * veil})`);
+        g.fillStyle = vg; g.fillRect(0, 0, W, H);
+      }
+      for (const p of parts) {
+        const lt = t - p.delay; if (lt <= 0) continue;
+        const k = ease(lt, .55), r = p.dist * k;
+        const x = cx + Math.cos(p.ang) * r, y = cy + Math.sin(p.ang) * r - p.lift * lt;
+        const size = p.s0 + (p.s1 - p.s0) * ease(lt, .7) + lt * R * .03;
+        const a = p.peak * Math.min(1, lt / .18) * out;
+        if (a <= .01) continue;
+        g.globalAlpha = a;
+        g.save(); g.translate(x, y); g.rotate(p.rot + p.vr * lt);
+        g.drawImage(p.spr, -size / 2, -size / 2, size, size);
+        g.restore();
+      }
+      g.globalAlpha = 1;
+      // fire glow in the first moments
+      if (t < .5) {
+        const f = 1 - t / .5, fg = g.createRadialGradient(cx, cy, 0, cx, cy, 160 + t * 300);
+        fg.addColorStop(0, `rgba(255,214,140,${.85 * f})`); fg.addColorStop(.4, `rgba(214,92,40,${.5 * f})`); fg.addColorStop(1, 'rgba(194,59,34,0)');
+        g.globalCompositeOperation = 'lighter'; g.fillStyle = fg; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
+      }
+      if (!covered && t >= COVER) { covered = true; onCovered(); }
+      if (t < END) requestAnimationFrame(frame); else cv.remove();
+    };
+    requestAnimationFrame(frame);
+  };
+
+  /* ---------- project dossier: opens where the missile landed ---------- */
+  const L = EN
+    ? { close: 'Close', go: 'Go to the section on the page', file: 'FILE', media: 'Images' }
+    : { close: 'Kapat', go: 'Sayfadaki bölüme git', file: 'DOSYA', media: 'Görseller' };
+  let dossier = null, lastTrigger = null;
+  const buildDossier = () => {
+    const d = document.createElement('div');
+    d.className = 'dossier'; d.hidden = true;
+    d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'dossier-t');
+    d.innerHTML = `<div class="dossier__scene" aria-hidden="true"></div>
+      <div class="dossier__panel">
+        <div class="dossier__head"><div><p class="dossier__kicker"></p><h2 class="dossier__title" id="dossier-t"></h2></div>
+        <button type="button" class="dossier__close">${L.close}</button></div>
+        <p class="dossier__what"></p>
+        <div class="dossier__gallery" aria-label="${L.media}"><div class="dossier__stage"></div><p class="dossier__cap"></p><div class="dossier__thumbs" role="tablist"></div></div>
+        <div class="dossier__text"></div>
+        <div class="dossier__facts"></div>
+        <div class="dossier__actions"></div>
+      </div>`;
+    document.body.appendChild(d);
+    d.querySelector('.dossier__close').addEventListener('click', () => closeDossier());
+    d.querySelector('.dossier__scene').addEventListener('click', () => closeDossier());
+    d.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); closeDossier(); }
+      if (e.key === 'Tab') {                                            // keep focus inside
+        const f = [...d.querySelectorAll('button, a[href], video[controls]')].filter(n => n.offsetParent);
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
+        else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    return d;
+  };
+
+  const slidesOf = op => {
+    const out = [];
+    op.querySelectorAll('.op__body figure').forEach(fig => {
+      const cap = fig.querySelector('figcaption')?.textContent.trim() || '';
+      const v = fig.querySelector('video');
+      if (v) { out.push({ kind: 'video', src: v.getAttribute('src'), poster: v.getAttribute('poster'), label: v.getAttribute('aria-label') || cap, cap }); return; }
+      const svg = fig.querySelector('svg');
+      if (svg) { out.push({ kind: 'svg', node: svg, label: cap, cap }); return; }
+      const imgs = fig.querySelectorAll('img');
+      imgs.forEach(im => out.push({ kind: 'img', img: im, label: im.alt, cap: imgs.length > 1 ? im.alt : cap }));
+    });
+    return out;
+  };
+
+  const showSlide = (d, slides, i) => {
+    const stage = d.querySelector('.dossier__stage'), s = slides[i];
+    stage.querySelectorAll('video').forEach(v => v.pause());
+    stage.replaceChildren();
+    let node;
+    if (s.kind === 'video') {
+      node = document.createElement('video');
+      Object.assign(node, { src: s.src, poster: s.poster || '', muted: true, loop: true, playsInline: true, autoplay: !reduce, controls: reduce });
+      node.setAttribute('aria-label', s.label);
+      if (!reduce) node.play().catch(() => {});
+    } else if (s.kind === 'svg') {
+      node = document.createElement('div'); node.className = 'route is-on dossier__svg';
+      node.appendChild(s.node.cloneNode(true));
+      node.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+      node.querySelector('svg').removeAttribute('aria-labelledby'); node.querySelector('svg').setAttribute('aria-label', s.label);
+    } else {
+      node = s.img.cloneNode(true); node.loading = 'eager';
+      if (node.srcset) node.sizes = '(max-width: 980px) 100vw, 46rem';
+    }
+    stage.appendChild(node);
+    const w = s.img ? +s.img.getAttribute('width') : 0, h = s.img ? +s.img.getAttribute('height') : 0;
+    stage.classList.toggle('is-tall', !!(w && h && h > w));                // phone screenshots get a taller frame
+    d.querySelector('.dossier__cap').textContent = s.cap;
+    d.querySelectorAll('.dossier__thumbs button').forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
+  };
+
+  const fillDossier = (d, op, num) => {
+    d.querySelector('.dossier__kicker').textContent = `${L.file} ${String(num).padStart(2, '0')}`;
+    d.querySelector('.dossier__title').textContent = op.querySelector('.op__name').textContent;
+    d.querySelector('.dossier__what').textContent = op.querySelector('.op__what')?.textContent || '';
+    const slides = slidesOf(op), thumbs = d.querySelector('.dossier__thumbs');
+    thumbs.replaceChildren(...slides.map((s, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', s.label);
+      const src = s.kind === 'video' ? s.poster : s.kind === 'img' ? s.img.getAttribute('src') : null;
+      if (src) { const im = new Image(); im.src = src; im.alt = ''; b.appendChild(im); } else b.textContent = '⌁';
+      b.addEventListener('click', () => showSlide(d, slides, i));
+      return b;
+    }));
+    thumbs.onkeydown = e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const bs = [...thumbs.children], i = bs.findIndex(b => b.getAttribute('aria-selected') === 'true');
+      const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length;
+      showSlide(d, slides, j); bs[j].focus(); e.preventDefault();
+    };
+    d.querySelector('.dossier__gallery').hidden = !slides.length;
+    thumbs.hidden = slides.length < 2;
+    if (slides.length) showSlide(d, slides, 0);
+    d.querySelector('.dossier__text').replaceChildren(...[...op.querySelectorAll('.op__body > p')].map(p => p.cloneNode(true)));
+    const facts = d.querySelector('.dossier__facts'); facts.replaceChildren();
+    const meta = op.querySelector('.op__meta'), tags = op.querySelector('.tags');
+    if (meta) facts.appendChild(meta.cloneNode(true));
+    if (tags) facts.appendChild(tags.cloneNode(true));
+    const acts = d.querySelector('.dossier__actions'); acts.replaceChildren();
+    op.querySelectorAll('.op__file a.btn').forEach(a => acts.appendChild(a.cloneNode(true)));
+    const go = document.createElement('a'); go.href = '#' + op.id; go.className = 'dossier__goto'; go.textContent = L.go;
+    go.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); closeDossier(true); setTimeout(() => goTo(op), reduce ? 0 : 380); });
+    acts.appendChild(go);
+  };
+
+  const zoomTo = (x, y) => {
+    if (!sheetEl || x == null) return;
+    const sr = sheetEl.getBoundingClientRect(), sc = dossier.querySelector('.dossier__scene').getBoundingClientRect();
+    if (sc.width < 40) return;                                            // narrow screens: panel covers everything
+    const tx = sc.left + sc.width / 2 - sr.left, ty = Math.min(sc.top + sc.height / 2, sr.bottom) - sr.top;
+    const s = 1.9;
+    sheetEl.style.setProperty('--zoom', `translate(${tx - s * x}px, ${ty - s * y}px) scale(${s})`);
+    const sc2 = document.createElement('div'); sc2.className = 'scorch'; sc2.style.left = x + 'px'; sc2.style.top = y + 'px';
+    fxLayer.appendChild(sc2); requestAnimationFrame(() => sc2.classList.add('is-on'));
+    sheetEl.classList.add('is-zoomed');
+  };
+
+  const openDossier = (op, trigger, x, y) => {
+    dossier = dossier || buildDossier();
+    lastTrigger = trigger;
+    const num = [...document.querySelectorAll('.waypoints li')].findIndex(li => li.contains(trigger)) + 1;
+    fillDossier(dossier, op, num || 1);
+    dossier.hidden = false;
+    document.documentElement.classList.add('has-dossier');
+    dossier.querySelector('.dossier__panel').scrollTop = 0;
+    zoomTo(x, y);
+    requestAnimationFrame(() => { dossier.classList.add('is-open'); dossier.querySelector('.dossier__close').focus({ preventScroll: true }); });
+  };
+
+  const closeDossier = leaving => {
+    if (!dossier || dossier.hidden) return;
+    dossier.classList.remove('is-open');
+    dossier.querySelectorAll('video').forEach(v => v.pause());
+    sheetEl?.classList.remove('is-zoomed');
+    fxLayer?.querySelectorAll('.scorch').forEach(n => { n.classList.remove('is-on'); setTimeout(() => n.remove(), 700); });
+    setTimeout(() => { dossier.hidden = true; document.documentElement.classList.remove('has-dossier'); }, reduce ? 0 : 420);
+    if (!leaving) lastTrigger?.focus({ preventScroll: true });
+  };
+
   /* ---------- clicking a map marker: a missile lands on it, then we go ---------- */
   const sheetEl = document.querySelector('.sheet');
+  let fxLayer = null;
+  if (sheetEl) { fxLayer = document.createElement('div'); fxLayer.className = 'sheet__fx'; sheetEl.appendChild(fxLayer); }
   let striking = false;
   const strike = (mark, done) => {
     const sr = sheetEl.getBoundingClientRect(), mr = mark.getBoundingClientRect();
@@ -182,7 +411,7 @@
       + '<path d="M4 8 L0 0 H4Z M12 8 L16 0 H12Z M6.5 8 H9.5 V0 H6.5Z" fill="#1B211C"/>'
       + '<path d="M5 8 Q8 0 11 8Z" fill="#C98A1B"/></svg>'
       + '<span class="strike__flash"></span><span class="strike__ring"></span><span class="strike__ring strike__ring--2"></span>';
-    sheetEl.appendChild(fx);
+    fxLayer.appendChild(fx);
     const body = fx.querySelector('.strike__missile'), trail = fx.querySelector('.strike__trail');
     const len = Math.hypot(dx, dy);
     body.style.rotate = ang + 'deg'; trail.style.rotate = ang + 'deg';
@@ -199,7 +428,7 @@
       sheetEl.animate([{ translate: '0 0' }, { translate: '-5px 3px' }, { translate: '4px -3px' }, { translate: '-2px 2px' }, { translate: '0 0' }],
                       { duration: 320, easing: 'ease-out' });
     }, fall);
-    setTimeout(done, fall + 420);
+    setTimeout(() => done(x, y), fall + 90);
     setTimeout(() => { fx.remove(); mark.closest('li').classList.remove('is-hit'); striking = false; }, fall + 1400);
   };
 
@@ -214,8 +443,9 @@
     if (mark && sheetEl && !reduce && typeof sheetEl.animate === 'function') {
       if (striking) return;
       striking = true;
-      strike(mark, () => goTo(el));
-    } else goTo(el);
+      strike(mark, (x, y) => (el.classList.contains('op') ? smoke(x, y, () => openDossier(el, a, x, y)) : goTo(el)));
+    } else if (mark && el.classList.contains('op')) openDossier(el, a);
+    else goTo(el);
   });
 
   /* ---------- Elazığ clock ---------- */
