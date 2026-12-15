@@ -180,9 +180,14 @@ html.has-dossier{overflow:hidden}
 .dossier__panel{
   position:relative;margin:clamp(.75rem,1.6vw,1.25rem);margin-left:0;overflow-y:auto;overscroll-behavior:contain;
   background:var(--mat);border:1.5px solid var(--ink);box-shadow:0 30px 70px -25px rgba(0,0,0,.55);
-  padding:clamp(1.25rem,2.6vw,2.25rem);transform:translateX(2.5rem);transition:transform .8s var(--ease);
+  padding:clamp(1.25rem,2.6vw,2.25rem);transform:translateX(2.5rem);
+  transition:transform .9s var(--ease),opacity .9s ease,filter 1.2s ease;
 }
 .dossier.is-open .dossier__panel{transform:none}
+/* while smoke condenses into it, the panel is still vapour */
+.dossier.is-forming .dossier__panel{opacity:0;filter:blur(18px);transform:scale(.97)}
+.dossier__scene{transition:opacity 1s ease}
+.dossier.is-forming .dossier__scene{opacity:0}
 .dossier__head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
 .dossier__kicker{margin:0 0 .55rem;font:500 .78rem/1 var(--f-mono);color:var(--signal);letter-spacing:.08em}
 .dossier__title{margin:0;font:800 clamp(2.4rem,4.4vw,3.75rem)/.9 var(--f-display);text-transform:uppercase}

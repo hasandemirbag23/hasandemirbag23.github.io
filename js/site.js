@@ -188,65 +188,75 @@
     return out;
   };
 
-  const smoke = (sx, sy, onCovered) => {
+  /* smoke bursts out of the impact, then flows into the dossier's frame and condenses into it */
+  const smokeInto = (sx, sy, op, trigger) => {
     sprites = sprites || makeSprites();
     const sr = sheetEl.getBoundingClientRect();
     const cx = sr.left + sx, cy = sr.top + sy;
-    const W = innerWidth, H = innerHeight, Q = .5;                      // half resolution: smoke is soft anyway
+    const panel = openDossier(op, trigger, sx, sy, true);
+    const pr = panel.getBoundingClientRect();
+    const W = innerWidth, H = innerHeight, Q = .5, R = Math.hypot(W, H);
     const cv = document.createElement('canvas');
     cv.className = 'smoke'; cv.width = Math.ceil(W * Q); cv.height = Math.ceil(H * Q);
     document.body.appendChild(cv);
     const g = cv.getContext('2d');
-    const far = Math.max(Math.hypot(cx, cy), Math.hypot(W - cx, cy), Math.hypot(cx, H - cy), Math.hypot(W - cx, H - cy));
-    const R = Math.hypot(W, H);
+    // targets: a jittered grid over the panel so the cloud takes its shape
+    const cols = Math.max(3, Math.round(pr.width / 110)), rows = Math.max(4, Math.round(pr.height / 110));
+    const cw = pr.width / cols, ch = pr.height / rows, cell = Math.hypot(cw, ch);
     const parts = [];
-    for (let i = 0; i < 64; i++) {
-      const ang = Math.random() * Math.PI * 2, core = i < 22;
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const ang = Math.random() * Math.PI * 2;
       parts.push({
-        ang, dist: far * (core ? .15 + Math.random() * .4 : .45 + Math.random() * .75),
-        s0: R * (core ? .05 : .03) * (1 + Math.random()), s1: R * (core ? .32 : .26) * (.7 + Math.random() * .6),
-        rot: Math.random() * 6.28, vr: (Math.random() - .5) * .9, lift: 30 + Math.random() * 60,
-        spr: sprites[core ? (Math.random() * 2) | 0 : 1 + ((Math.random() * 3) | 0)],
-        delay: core ? Math.random() * .08 : .04 + Math.random() * .3, peak: core ? .95 : .55 + Math.random() * .35,
+        ang, burst: R * (.05 + Math.random() * .16),
+        tx: pr.left + (i + .2 + Math.random() * .6) * cw, ty: pr.top + (j + .2 + Math.random() * .6) * ch,
+        s0: R * (.03 + Math.random() * .03), s1: cell * (2 + Math.random() * .8),
+        rot: Math.random() * 6.28, vr: (Math.random() - .5) * .8,
+        wob: Math.random() * 6.28, spr: sprites[(Math.random() * 4) | 0],
+        go: .28 + Math.random() * .3, fade: 1.45 + Math.random() * .55, peak: .75 + Math.random() * .25,
       });
     }
-    const T0 = performance.now(), COVER = .85, END = 3.1;
-    let covered = false;
+    // a few loose puffs stay behind at the impact and simply drift away
+    for (let i = 0; i < 10; i++) parts.push({
+      ang: Math.random() * 6.28, burst: R * (.04 + Math.random() * .1), loose: true,
+      s0: R * .04, s1: R * (.12 + Math.random() * .08), rot: Math.random() * 6.28, vr: (Math.random() - .5) * .6,
+      wob: 0, spr: sprites[(Math.random() * 2) | 0], fade: .7 + Math.random() * .6, peak: .8,
+    });
+    const pcx = pr.left + pr.width / 2, pcy = pr.top + pr.height / 2;
+    const T0 = performance.now(), REVEAL = 1.2, END = 3.2;
+    let revealed = false;
     const ease = (t, tau) => 1 - Math.exp(-t / tau);
+    const smooth = t => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
     const frame = now => {
       const t = (now - T0) / 1000;
       g.setTransform(Q, 0, 0, Q, 0, 0);
       g.clearRect(0, 0, W, H);
-      const out = t < 1.15 ? 1 : Math.max(0, 1 - (t - 1.15) / (END - 1.15));
-      // flat veil so no gap is left while the dossier swaps in underneath
-      const veil = Math.min(1, t / COVER) * out;
-      if (veil > 0) {
-        const vg = g.createRadialGradient(cx, cy, 0, cx, cy, far * 1.1 * ease(t, .35) + 1);
-        vg.addColorStop(0, `rgba(96,101,93,${.92 * veil})`);
-        vg.addColorStop(.75, `rgba(140,145,135,${.85 * veil})`);
-        vg.addColorStop(1, `rgba(170,174,164,${.55 * veil})`);
-        g.fillStyle = vg; g.fillRect(0, 0, W, H);
-      }
       for (const p of parts) {
-        const lt = t - p.delay; if (lt <= 0) continue;
-        const k = ease(lt, .55), r = p.dist * k;
-        const x = cx + Math.cos(p.ang) * r, y = cy + Math.sin(p.ang) * r - p.lift * lt;
-        const size = p.s0 + (p.s1 - p.s0) * ease(lt, .7) + lt * R * .03;
-        const a = p.peak * Math.min(1, lt / .18) * out;
+        const bx = cx + Math.cos(p.ang) * p.burst * ease(t, .22), by = cy + Math.sin(p.ang) * p.burst * ease(t, .22) - 40 * t;
+        let x = bx, y = by, size = p.s0 + (p.s1 - p.s0) * ease(t, p.loose ? .8 : .5), a = p.peak * Math.min(1, t / .12);
+        if (!p.loose) {
+          const f = smooth((t - p.go) / .75);                                // flow toward its spot on the panel
+          x = bx + (p.tx - bx) * f + Math.sin(t * 2.3 + p.wob) * 18 * (1 - f);
+          y = by + (p.ty - by) * f + Math.cos(t * 1.9 + p.wob) * 18 * (1 - f);
+          size = p.s0 + (p.s1 - p.s0) * smooth((t - .05) / .9);
+          const out = smooth((t - p.fade) / .9);                             // thins out from the frame
+          x += (x - pcx) * .25 * out; y += (y - pcy) * .25 * out - 30 * out;
+          size *= 1 + .35 * out; a *= 1 - out;
+        } else {
+          y -= 30 * t; a *= 1 - smooth((t - p.fade) / .8);
+        }
         if (a <= .01) continue;
         g.globalAlpha = a;
-        g.save(); g.translate(x, y); g.rotate(p.rot + p.vr * lt);
+        g.save(); g.translate(x, y); g.rotate(p.rot + p.vr * t);
         g.drawImage(p.spr, -size / 2, -size / 2, size, size);
         g.restore();
       }
       g.globalAlpha = 1;
-      // fire glow in the first moments
-      if (t < .5) {
-        const f = 1 - t / .5, fg = g.createRadialGradient(cx, cy, 0, cx, cy, 160 + t * 300);
+      if (t < .45) {
+        const f = 1 - t / .45, fg = g.createRadialGradient(cx, cy, 0, cx, cy, 150 + t * 280);
         fg.addColorStop(0, `rgba(255,214,140,${.85 * f})`); fg.addColorStop(.4, `rgba(214,92,40,${.5 * f})`); fg.addColorStop(1, 'rgba(194,59,34,0)');
         g.globalCompositeOperation = 'lighter'; g.fillStyle = fg; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
       }
-      if (!covered && t >= COVER) { covered = true; onCovered(); }
+      if (!revealed && t >= REVEAL) { revealed = true; revealDossier(sx, sy); }
       if (t < END) requestAnimationFrame(frame); else cv.remove();
     };
     requestAnimationFrame(frame);
@@ -371,7 +381,7 @@
     sheetEl.classList.add('is-zoomed');
   };
 
-  const openDossier = (op, trigger, x, y) => {
+  const openDossier = (op, trigger, x, y, forming) => {
     dossier = dossier || buildDossier();
     lastTrigger = trigger;
     const num = [...document.querySelectorAll('.waypoints li')].findIndex(li => li.contains(trigger)) + 1;
@@ -379,13 +389,22 @@
     dossier.hidden = false;
     document.documentElement.classList.add('has-dossier');
     dossier.querySelector('.dossier__panel').scrollTop = 0;
+    dossier.classList.toggle('is-forming', !!forming);
+    if (!forming) zoomTo(x, y);
+    requestAnimationFrame(() => { dossier.classList.add('is-open'); if (!forming) dossier.querySelector('.dossier__close').focus({ preventScroll: true }); });
+    return dossier.querySelector('.dossier__panel');
+  };
+
+  const revealDossier = (x, y) => {
+    if (!dossier || dossier.hidden || !dossier.classList.contains('is-forming')) return;
+    dossier.classList.remove('is-forming');
     zoomTo(x, y);
-    requestAnimationFrame(() => { dossier.classList.add('is-open'); dossier.querySelector('.dossier__close').focus({ preventScroll: true }); });
+    dossier.querySelector('.dossier__close').focus({ preventScroll: true });
   };
 
   const closeDossier = leaving => {
     if (!dossier || dossier.hidden) return;
-    dossier.classList.remove('is-open');
+    dossier.classList.remove('is-open', 'is-forming');
     dossier.querySelectorAll('video').forEach(v => v.pause());
     sheetEl?.classList.remove('is-zoomed');
     fxLayer?.querySelectorAll('.scorch').forEach(n => { n.classList.remove('is-on'); setTimeout(() => n.remove(), 700); });
@@ -443,7 +462,7 @@
     if (mark && sheetEl && !reduce && typeof sheetEl.animate === 'function') {
       if (striking) return;
       striking = true;
-      strike(mark, (x, y) => (el.classList.contains('op') ? smoke(x, y, () => openDossier(el, a, x, y)) : goTo(el)));
+      strike(mark, (x, y) => (el.classList.contains('op') ? smokeInto(x, y, el, a) : goTo(el)));
     } else if (mark && el.classList.contains('op')) openDossier(el, a);
     else goTo(el);
   });
