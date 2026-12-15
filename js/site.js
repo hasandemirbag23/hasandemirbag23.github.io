@@ -188,61 +188,82 @@
     return out;
   };
 
-  /* smoke bursts out of the impact, then flows into the dossier's frame and condenses into it */
+  /* smoke bursts out of the impact, flows to the right and becomes the dossier itself:
+     the cloud stays, breathing, and the project is shown inside it */
+  let cloud = null;
   const smokeInto = (sx, sy, op, trigger) => {
     sprites = sprites || makeSprites();
+    cloud?.kill();
     const sr = sheetEl.getBoundingClientRect();
     const cx = sr.left + sx, cy = sr.top + sy;
     const panel = openDossier(op, trigger, sx, sy, true);
+    dossier.classList.add('has-smoke');
     const pr = panel.getBoundingClientRect();
     const W = innerWidth, H = innerHeight, Q = .5, R = Math.hypot(W, H);
     const cv = document.createElement('canvas');
     cv.className = 'smoke'; cv.width = Math.ceil(W * Q); cv.height = Math.ceil(H * Q);
     document.body.appendChild(cv);
     const g = cv.getContext('2d');
-    // targets: a jittered grid over the panel so the cloud takes its shape
-    const cols = Math.max(3, Math.round(pr.width / 110)), rows = Math.max(4, Math.round(pr.height / 110));
+
+    // soft dark bed under the text, edges feathered with a shadow blur
+    const bed = document.createElement('canvas'); bed.width = cv.width; bed.height = cv.height;
+    { const b = bed.getContext('2d'), m = 70 * Q, off = 10000;
+      b.shadowColor = 'rgba(20,24,20,.93)'; b.shadowBlur = 80 * Q; b.shadowOffsetX = off;
+      b.fillStyle = '#000';
+      // where the panel meets the screen edge the cloud runs off-screen instead of thinning out
+      const l = pr.left < 40 ? -200 : pr.left + 18, tp = pr.top < 40 ? -200 : pr.top + 18;
+      const r = W - pr.right < 40 ? W + 200 : pr.right - 18, bt = H - pr.bottom < 40 ? H + 200 : pr.bottom - 18;
+      for (let k = 0; k < 2; k++) b.fillRect(l * Q - off, tp * Q, (r - l) * Q, (bt - tp) * Q);
+      void m; }
+
+    const cols = Math.max(3, Math.round(pr.width / 120)), rows = Math.max(4, Math.round(pr.height / 120));
     const cw = pr.width / cols, ch = pr.height / rows, cell = Math.hypot(cw, ch);
     const parts = [];
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-      const ang = Math.random() * Math.PI * 2;
+      const edge = i === 0 || j === 0 || i === cols - 1 || j === rows - 1;
       parts.push({
-        ang, burst: R * (.05 + Math.random() * .16),
+        ang: Math.random() * Math.PI * 2, burst: R * (.05 + Math.random() * .16),
         tx: pr.left + (i + .2 + Math.random() * .6) * cw, ty: pr.top + (j + .2 + Math.random() * .6) * ch,
-        s0: R * (.03 + Math.random() * .03), s1: cell * (2 + Math.random() * .8),
-        rot: Math.random() * 6.28, vr: (Math.random() - .5) * .8,
-        wob: Math.random() * 6.28, spr: sprites[(Math.random() * 4) | 0],
-        go: .28 + Math.random() * .3, fade: 1.45 + Math.random() * .55, peak: .75 + Math.random() * .25,
+        s0: R * (.03 + Math.random() * .03), s1: cell * (edge ? 2.1 : 1.8) * (1 + Math.random() * .35),
+        rot: Math.random() * 6.28, vr: (Math.random() - .5) * .12,
+        wob: Math.random() * 6.28, amp: 10 + Math.random() * 22, per: 3.5 + Math.random() * 3,
+        spr: sprites[Math.random() < .78 ? (Math.random() * 2) | 0 : 2],
+        go: .28 + Math.random() * .3, peak: edge ? .6 + Math.random() * .25 : .7 + Math.random() * .25,
       });
     }
-    // a few loose puffs stay behind at the impact and simply drift away
     for (let i = 0; i < 10; i++) parts.push({
       ang: Math.random() * 6.28, burst: R * (.04 + Math.random() * .1), loose: true,
       s0: R * .04, s1: R * (.12 + Math.random() * .08), rot: Math.random() * 6.28, vr: (Math.random() - .5) * .6,
-      wob: 0, spr: sprites[(Math.random() * 2) | 0], fade: .7 + Math.random() * .6, peak: .8,
+      spr: sprites[(Math.random() * 2) | 0], fade: .7 + Math.random() * .6, peak: .8,
     });
     const pcx = pr.left + pr.width / 2, pcy = pr.top + pr.height / 2;
-    const T0 = performance.now(), REVEAL = 1.2, END = 3.2;
-    let revealed = false;
+    const T0 = performance.now(), REVEAL = 1.15;
+    let revealed = false, leaveAt = 0, raf = 0;
     const ease = (t, tau) => 1 - Math.exp(-t / tau);
     const smooth = t => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
     const frame = now => {
       const t = (now - T0) / 1000;
+      const out = leaveAt ? smooth((now - leaveAt) / 900) : 0;
+      if (leaveAt && out >= 1) { cv.remove(); cloud = null; return; }
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, cv.width, cv.height);
+      const bedA = smooth((t - .7) / .7) * (1 - out);
+      if (bedA > 0) { g.globalAlpha = bedA; g.drawImage(bed, 0, 0); }
       g.setTransform(Q, 0, 0, Q, 0, 0);
-      g.clearRect(0, 0, W, H);
       for (const p of parts) {
-        const bx = cx + Math.cos(p.ang) * p.burst * ease(t, .22), by = cy + Math.sin(p.ang) * p.burst * ease(t, .22) - 40 * t;
-        let x = bx, y = by, size = p.s0 + (p.s1 - p.s0) * ease(t, p.loose ? .8 : .5), a = p.peak * Math.min(1, t / .12);
+        const bx = cx + Math.cos(p.ang) * p.burst * ease(t, .22), by = cy + Math.sin(p.ang) * p.burst * ease(t, .22) - 40 * Math.min(t, 1.5);
+        let x, y, size, a = p.peak * Math.min(1, t / .12);
         if (!p.loose) {
-          const f = smooth((t - p.go) / .75);                                // flow toward its spot on the panel
-          x = bx + (p.tx - bx) * f + Math.sin(t * 2.3 + p.wob) * 18 * (1 - f);
-          y = by + (p.ty - by) * f + Math.cos(t * 1.9 + p.wob) * 18 * (1 - f);
-          size = p.s0 + (p.s1 - p.s0) * smooth((t - .05) / .9);
-          const out = smooth((t - p.fade) / .9);                             // thins out from the frame
-          x += (x - pcx) * .25 * out; y += (y - pcy) * .25 * out - 30 * out;
-          size *= 1 + .35 * out; a *= 1 - out;
+          const f = smooth((t - p.go) / .75);
+          const wx = Math.sin(t * 6.28 / p.per + p.wob) * p.amp, wy = Math.cos(t * 6.28 / (p.per * 1.3) + p.wob) * p.amp * .7;
+          x = bx + (p.tx + wx - bx) * f + Math.sin(t * 2.3 + p.wob) * 18 * (1 - f);
+          y = by + (p.ty + wy - by) * f + Math.cos(t * 1.9 + p.wob) * 18 * (1 - f);
+          size = (p.s0 + (p.s1 - p.s0) * smooth((t - .05) / .9)) * (1 + .05 * Math.sin(t * 1.3 + p.wob));
+          x += (x - pcx) * .35 * out; y += (y - pcy) * .35 * out - 50 * out;
+          size *= 1 + .4 * out; a *= 1 - out;
         } else {
-          y -= 30 * t; a *= 1 - smooth((t - p.fade) / .8);
+          x = bx; y = by - 30 * t; size = p.s0 + (p.s1 - p.s0) * ease(t, .8);
+          a *= 1 - smooth((t - p.fade) / .8);
         }
         if (a <= .01) continue;
         g.globalAlpha = a;
@@ -257,9 +278,13 @@
         g.globalCompositeOperation = 'lighter'; g.fillStyle = fg; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
       }
       if (!revealed && t >= REVEAL) { revealed = true; revealDossier(sx, sy); }
-      if (t < END) requestAnimationFrame(frame); else cv.remove();
+      raf = requestAnimationFrame(frame);
     };
-    requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);
+    cloud = {
+      leave() { if (!leaveAt) leaveAt = performance.now(); },
+      kill() { cancelAnimationFrame(raf); cv.remove(); cloud = null; },
+    };
   };
 
   /* ---------- project dossier: opens where the missile landed ---------- */
@@ -405,6 +430,8 @@
   const closeDossier = leaving => {
     if (!dossier || dossier.hidden) return;
     dossier.classList.remove('is-open', 'is-forming');
+    cloud?.leave();
+    setTimeout(() => dossier.classList.remove('has-smoke'), 450);
     dossier.querySelectorAll('video').forEach(v => v.pause());
     sheetEl?.classList.remove('is-zoomed');
     fxLayer?.querySelectorAll('.scorch').forEach(n => { n.classList.remove('is-on'); setTimeout(() => n.remove(), 700); });
