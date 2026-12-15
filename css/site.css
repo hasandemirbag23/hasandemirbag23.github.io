@@ -337,7 +337,7 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
   display:grid;grid-template-columns:minmax(16rem,4fr) 8fr;gap:clamp(2rem,5vw,5rem);
   padding:clamp(2.5rem,5vw,4rem) 0;border-top:1.5px solid var(--ink);
 }
-.op__file{position:sticky;top:1.5rem;align-self:start}
+.op__file{position:sticky;top:calc(var(--bar) + 1.5rem);align-self:start}
 .op__name{
   margin:0;font:800 clamp(3rem,6.5vw,6rem)/.85 var(--f-display);
   text-transform:uppercase;letter-spacing:-.01em;
