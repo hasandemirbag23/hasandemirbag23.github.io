@@ -77,7 +77,7 @@ a{color:inherit}
 }
 
 .sheet__title{
-  position:absolute;z-index:2;left:var(--gutter);bottom:clamp(2.25rem,6vh,4rem);
+  position:absolute;z-index:2;left:var(--gutter);top:50%;transform:translateY(-50%);
   width:min(40rem, 46%);
 }
 .sheet__title > *{text-shadow:0 0 3px var(--paper),0 0 6px var(--paper),0 0 12px var(--paper)}
@@ -110,16 +110,17 @@ a{color:inherit}
   content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid var(--signal);
   opacity:0;transform:scale(.6);transition:opacity .3s, transform .45s var(--ease);
 }
-.wp-text{display:flex;flex-direction:column;gap:.15rem;text-shadow:0 0 2px var(--paper),0 0 5px var(--paper),0 0 9px var(--paper)}
-.wp-text b{font:800 1.3rem/1 var(--f-display);text-transform:uppercase;transition:color .2s}
-.wp-text small{font-size:.8rem;color:var(--ink-2)}
+.waypoints a b{
+  font:800 1.3rem/1 var(--f-display);text-transform:uppercase;transition:color .2s;
+  text-shadow:0 0 2px var(--paper),0 0 5px var(--paper),0 0 9px var(--paper);
+}
 .waypoints a:hover .wp-mark,.waypoints a:focus-visible .wp-mark{transform:rotate(90deg) scale(1.15)}
 .waypoints a:hover .wp-mark::after,.waypoints a:focus-visible .wp-mark::after{opacity:1;transform:none}
 .waypoints a:hover b,.waypoints a:focus-visible b{color:var(--signal)}
 .waypoints a:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
 .waypoints__minor .wp-mark{width:14px;height:14px;border-width:2px}
 .waypoints__minor a{transform:translate(-7px,-50%)}
-.waypoints__minor .wp-text b{font-size:1rem}
+.waypoints__minor a b{font-size:1rem}
 
 /* markers land one after another, once, after the map is drawn */
 .waypoints li{animation:drop .5s var(--ease) both}
@@ -314,11 +315,10 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
 /* ---------- responsive ---------- */
 @media (max-width:980px){
   .kunye{grid-template-columns:1fr}
-  .index{display:block}
-  .index__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sheet{height:auto;min-height:0;padding:7rem var(--gutter) 3rem}
-  .sheet__title{position:relative;left:auto;bottom:auto;width:auto;max-width:38rem}
-  .waypoints,.sheet__legend{display:none}
+  .sheet{height:max(calc(100svh - var(--bar)), 46rem)}
+  .sheet__title{top:clamp(2.5rem,7vh,4rem);transform:none;width:auto;right:var(--gutter);max-width:36rem}
+  .sheet__legend{display:none}
+  .waypoints li{left:var(--mx);top:var(--my)}
   .kunye__head,.ledger{grid-column:1 / -1}
   .op{grid-template-columns:1fr}
   .op__file{position:static}
