@@ -363,9 +363,8 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
   .figures{grid-template-columns:1fr}
   .figures li + li{padding-left:0;border-left:0}
   .ledger div{grid-template-columns:1fr;gap:.1rem}
-  .kunye__card{display:block}
-  .portrait{float:left;width:6.5rem;margin:.2rem 1rem .5rem 0}
-  .kunye__card .ledger{border-top:0}
+  .kunye__card{grid-template-columns:5.5rem 1fr;gap:1rem}
+  .portrait{width:100%;padding:.2rem}
   .shot-row,.shot-row--3{grid-template-columns:1fr}
   .phones{grid-template-columns:1fr 1fr}
   .kit__grid{grid-template-columns:1fr}
