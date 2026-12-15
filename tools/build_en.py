@@ -43,8 +43,6 @@ T = [
     ('<a class="status__lang" href="en/" hreflang="en" lang="en">EN</a>', '<a class="status__lang" href="../" hreflang="tr" lang="tr">TR</a>'),
     # dossier
     ('<h2 id="kunye-h" class="h2">Künye</h2>', '<h2 id="kunye-h" class="h2">Dossier</h2>'),
-    ('Bir problemi önce sahada görmeyi severim: halı sahadaki köşe kamerası, yoldaki çukur, sınıftaki öğrenci. Sonra o problemi ölçülebilir hale getiren yazılımı uçtan uca kurarım: veri, model, backend, arayüz.',
-     'I like to see a problem in the field first: the corner camera at a five-a-side pitch, the pothole on the road, the student in the classroom. Then I build the software that makes it measurable, end to end: data, model, backend, interface.'),
     ('<dt>Ad soyad</dt>', '<dt>Name</dt>'),
     ("alt=\"Hasan Hüseyin Demirbağ'ın portresi\"", 'alt="Portrait of Hasan Hüseyin Demirbağ"'),
     ('<dt>Görev</dt><dd>Full Stack Developer: web, mobil, bilgisayarlı görü</dd>', '<dt>Role</dt><dd>Full Stack Developer: web, mobile, computer vision</dd>'),
