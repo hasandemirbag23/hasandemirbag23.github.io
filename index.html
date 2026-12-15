@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hasan Hüseyin Demirbağ | Yazılım Geliştirici</title>
-<meta name="description" content="Hasan Hüseyin Demirbağ: web, mobil ve bilgisayarlı görü projeleri geliştiren yazılım mühendisliği öğrencisi. SAHA, RoadWatch, Tabu Okulu ve BÜRO 06.">
+<title>Hasan Hüseyin Demirbağ | Full Stack Developer</title>
+<meta name="description" content="Hasan Hüseyin Demirbağ, Full Stack Developer: web, mobil ve bilgisayarlı görü projeleri geliştiren yazılım mühendisliği öğrencisi. SAHA, RoadWatch, Tabu Okulu ve BÜRO 06.">
 <meta name="author" content="Hasan Hüseyin Demirbağ">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hasan Hüseyin Demirbağ | Yazılım Geliştirici">
+<meta property="og:title" content="Hasan Hüseyin Demirbağ | Full Stack Developer">
 <meta property="og:description" content="Sahadan veri toplayan, haritaya işleyen, karar verdiren yazılımlar.">
 <meta property="og:image" content="assets/saha/saha-kapak.jpg">
 <meta name="theme-color" content="#E3E6DA">
@@ -17,47 +17,70 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Hasan Hüseyin Demirbağ","jobTitle":"Yazılım Geliştirici","address":{"@type":"PostalAddress","addressLocality":"Elazığ","addressCountry":"TR"},"alumniOf":"Fırat Üniversitesi","sameAs":["https://github.com/hasandemirbag23","https://www.linkedin.com/in/hasan-h%C3%BCseyin-demirba%C4%9F-7b122b296"]}
+{"@context":"https://schema.org","@type":"Person","name":"Hasan Hüseyin Demirbağ","jobTitle":"Full Stack Developer","address":{"@type":"PostalAddress","addressLocality":"Elazığ","addressCountry":"TR"},"alumniOf":"Fırat Üniversitesi","sameAs":["https://github.com/hasandemirbag23","https://www.linkedin.com/in/hasan-h%C3%BCseyin-demirba%C4%9F-7b122b296"]}
 </script>
 </head>
 <body>
 <a class="skip" href="#kunye">İçeriğe geç</a>
 
-<!-- ============ HERO: topographic sheet ============ -->
+<!-- ============ HERO: compact sheet + project index ============ -->
 <header class="sheet" id="harita">
   <canvas class="sheet__map" aria-hidden="true"></canvas>
   <div class="sheet__frame" aria-hidden="true">
     <div class="sheet__ticks sheet__ticks--top"></div>
-    <div class="sheet__ticks sheet__ticks--left"></div>
   </div>
-
-  <div class="sheet__legend">
-    <p>Pafta: Elazığ<br>Ölçek 1:25 000<br>Eş yükselti aralığı 10 m</p>
-  </div>
-
-  <div class="sheet__title">
-    <h1 class="name"><span>Hasan</span><span>Hüseyin</span><span>Demirbağ</span></h1>
-    <p class="lede">Sahadan veri toplayan, haritaya işleyen ve karar verdiren yazılımlar geliştiriyorum. Web, mobil ve bilgisayarlı görü üzerinde çalışan bir yazılım mühendisliği son sınıf öğrencisiyim.</p>
-    <p class="sheet__actions">
-      <a class="btn btn--solid" href="#harekat">Projeleri incele</a>
-      <a class="btn" href="#irtibat">İletişime geç</a>
-    </p>
-  </div>
-
-  <!-- waypoints: positioned in % of the sheet -->
-  <ol class="waypoints" aria-label="Haritadaki projeler">
-    <li style="--x:68%;--y:24%"><a href="#saha"><span class="wp-mark"></span>SAHA</a></li>
-    <li style="--x:82%;--y:47%"><a href="#roadwatch"><span class="wp-mark"></span>RoadWatch</a></li>
-    <li style="--x:58%;--y:62%"><a href="#tabu"><span class="wp-mark"></span>Tabu Okulu</a></li>
-    <li style="--x:88%;--y:76%"><a href="#buro"><span class="wp-mark"></span>BÜRO 06</a></li>
-  </ol>
-
   <div class="crosshair" aria-hidden="true">
     <div class="crosshair__h"></div><div class="crosshair__v"></div>
     <div class="crosshair__ring"></div>
     <output class="crosshair__read">38.6810 K<br>39.2264 D</output>
   </div>
+
+  <div class="sheet__id">
+    <h1 class="name">Hasan Hüseyin <span>Demirbağ</span></h1>
+    <p class="role">Full Stack Developer</p>
+  </div>
+  <div class="sheet__side">
+    <p class="lede">Web, mobil ve bilgisayarlı görü projelerini veriden arayüze kadar uçtan uca geliştiriyorum. Fırat Üniversitesi Yazılım Mühendisliği son sınıf öğrencisiyim.</p>
+    <p class="sheet__actions">
+      <a class="btn btn--solid" href="#irtibat">İletişime geç</a>
+      <a class="btn" href="https://github.com/hasandemirbag23" rel="noopener" target="_blank">GitHub</a>
+    </p>
+    <p class="sheet__state"><span class="pip"></span>Staj ve iş birliğine açık</p>
+  </div>
 </header>
+
+<section class="index" id="dizin" aria-labelledby="index-h">
+  <h2 id="index-h" class="index__h">Projeler</h2>
+  <ol class="index__grid">
+    <li><a class="tile" href="#saha">
+      <span class="tile__img"><img src="assets/saha/saha-kapak.jpg" alt="" width="1600" height="1000"></span>
+      <span class="tile__name">SAHA</span>
+      <span class="tile__what">Halı saha videosundan yapay zeka ile oyuncu takibi</span>
+      <span class="tile__state">TÜBİTAK 2209-A başvurusu</span>
+    </a></li>
+    <li><a class="tile" href="#roadwatch">
+      <span class="tile__img tile__img--paper"><svg viewBox="0 0 320 200" aria-hidden="true"><path class="route__road" d="M-10 170 C 60 165, 80 60, 150 75 S 240 175, 330 40"/><path class="route__lane" d="M-10 170 C 60 165, 80 60, 150 75 S 240 175, 330 40"/><rect x="48" y="138" width="22" height="22" class="sev sev--1"/><rect x="128" y="62" width="22" height="22" class="sev sev--3"/><rect x="215" y="118" width="22" height="22" class="sev sev--2"/><rect x="282" y="58" width="22" height="22" class="sev sev--3"/></svg></span>
+      <span class="tile__name">RoadWatch</span>
+      <span class="tile__what">Yol hasarı tespiti ve GPS ile akıllı haritalama</span>
+      <span class="tile__state"><span class="pip pip--amber"></span>Bitirme projesi, sürüyor</span>
+    </a></li>
+    <li><a class="tile" href="#tabu">
+      <span class="tile__img"><img src="assets/tabu/tabu-kapak.jpg" alt="" width="1380" height="862"></span>
+      <span class="tile__name">Tabu Okulu</span>
+      <span class="tile__what">Müfredata uygun eğitsel kelime oyunu, 9 000+ kart</span>
+      <span class="tile__state"><span class="pip"></span>Google Play'de yayında</span>
+    </a></li>
+    <li><a class="tile" href="#buro">
+      <span class="tile__img"><img src="assets/buro/olay-yeri-960.jpg" srcset="assets/buro/olay-yeri-960.jpg 960w, assets/buro/olay-yeri.jpg 1920w" sizes="(max-width: 980px) 50vw, 25vw" alt="" width="1920" height="1080"></span>
+      <span class="tile__name">BÜRO 06</span>
+      <span class="tile__what">Ankara'da geçen 3B polisiye soruşturma oyunu</span>
+      <span class="tile__state"><span class="pip pip--amber"></span>Geliştiriliyor</span>
+    </a></li>
+  </ol>
+  <p class="index__more">Ayrıca:
+    <a href="#diger">Defter</a>, <a href="#diger">CampusConnect</a>, <a href="#diger">Solunum risk analizi</a>
+  </p>
+</section>
 
 <!-- ============ status bar nav ============ -->
 <nav class="status" aria-label="Bölümler">
@@ -82,7 +105,7 @@
   </div>
   <dl class="ledger">
     <div><dt>Ad soyad</dt><dd>Hasan Hüseyin Demirbağ</dd></div>
-    <div><dt>Görev</dt><dd>Yazılım geliştirici: web, mobil, bilgisayarlı görü</dd></div>
+    <div><dt>Görev</dt><dd>Full Stack Developer: web, mobil, bilgisayarlı görü</dd></div>
     <div><dt>Eğitim</dt><dd>Fırat Üniversitesi, Yazılım Mühendisliği (lisans)<small>2023'ten beri, beklenen mezuniyet 2027, GNO 3,07 / 4,00</small></dd></div>
     <div><dt>Eğitim</dt><dd>Milli Savunma Üniversitesi</dd></div>
     <div><dt>Konum</dt><dd>Elazığ, Türkiye</dd></div>
@@ -117,9 +140,9 @@
     <div class="op__body">
       <p>Halı sahaların zaten taktığı köşe kameralarından, oyunculara hiçbir cihaz takmadan maç istatistiği çıkarıyoruz: kim kimdir, kaç kilometre koştu, en yüksek hızı ne, sahanın neresinde oynadı.</p>
       <p>Next.js, React ve TypeScript ile web prototipini geliştirdim: iş kuyruğu, mini harita, istatistikler ve PWA. Kimlik doğruluğunu ölçmek için referans etiketleme aracı ve çok kullanıcılı doğrulama arayüzleri yazdım. Etiketsiz videodan kendi verimizi üretip YOLOv8 top ve DINOv2 kişi tanıma modellerini eğittim.</p>
-      <figure class="shot shot--wide"><img src="assets/saha/saha-nasil-calisir.gif" alt="SAHA nasıl çalışır: köşe kamerası, yapay zeka takibi, oyuncu profili" loading="lazy" width="800" height="500"><figcaption>Köşe kamerası, yapay zeka takibi, oyuncu profili.</figcaption></figure>
+      <figure class="shot shot--wide"><video src="assets/saha/saha-nasil-calisir.mp4" poster="assets/saha/saha-nasil-calisir.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="SAHA nasıl çalışır: köşe kamerası, yapay zeka takibi, oyuncu profili"></video><figcaption>Köşe kamerası, yapay zeka takibi, oyuncu profili.</figcaption></figure>
       <div class="shot-row">
-        <figure class="shot"><img src="assets/saha/saha-mini-harita.gif" alt="Gerçek bir maçtan çıkarılan oyuncu konumlarının mini haritası" loading="lazy" width="720" height="447"><figcaption>Gerçek bir maçtan çıkarılan oyuncu konumları.</figcaption></figure>
+        <figure class="shot"><video src="assets/saha/saha-mini-harita.mp4" poster="assets/saha/saha-mini-harita.jpg" width="972" height="632" muted loop playsinline preload="none" aria-label="Gerçek bir maçtan çıkarılan oyuncu konumlarının mini haritası"></video><figcaption>Gerçek bir maçtan çıkarılan oyuncu konumları.</figcaption></figure>
         <figure class="shot"><img src="assets/saha/saha-taktik-tahtasi.jpg" alt="Canlı taktik tahtası ekranı" loading="lazy" width="1600" height="1000"><figcaption>Canlı taktik tahtası: oyuncu bazında mesafe ve hız.</figcaption></figure>
       </div>
       <figure class="shot shot--wide"><img src="assets/saha/saha-isi-haritalari.png" alt="İki takımın ısı haritaları" loading="lazy" width="1744" height="535"><figcaption>İki takımın ısı haritaları.</figcaption></figure>
@@ -197,17 +220,17 @@
     </header>
     <div class="op__body">
       <p>Büroda dosya açılıyor, olay yerinde deliller toplanıyor, sorgu odasında doğru delili doğru anda gösterip şüpheliyi itirafa götürüyorsun. Şüphelinin stres ve nabız değeri yüz animasyonuna ve duruşuna yansıyor; sorgu motoru tamamen veriden besleniyor.</p>
-      <figure class="shot shot--wide"><img src="assets/buro/olay-yeri.jpg" alt="BÜRO 06 olay yeri sahnesi" loading="lazy" width="1280" height="720"><figcaption>Olay yeri.</figcaption></figure>
+      <figure class="shot shot--wide"><img src="assets/buro/olay-yeri-960.jpg" srcset="assets/buro/olay-yeri-960.jpg 960w, assets/buro/olay-yeri.jpg 1920w" sizes="(max-width: 980px) 100vw, 60vw" alt="BÜRO 06 olay yeri sahnesi" loading="lazy" width="1920" height="1080"><figcaption>Olay yeri.</figcaption></figure>
       <div class="shot-row shot-row--3">
-        <figure class="shot"><img src="assets/buro/buro.jpg" alt="Büro sahnesi" loading="lazy" width="1280" height="720"><figcaption>Büro.</figcaption></figure>
-        <figure class="shot"><img src="assets/buro/sorgu.jpg" alt="Sorgu odası" loading="lazy" width="1280" height="720"><figcaption>Sorgu odası.</figcaption></figure>
-        <figure class="shot"><img src="assets/buro/ankara-gece.jpg" alt="Gece Ankara" loading="lazy" width="1280" height="720"><figcaption>Gece Ankara.</figcaption></figure>
+        <figure class="shot"><img src="assets/buro/buro-960.jpg" srcset="assets/buro/buro-960.jpg 960w, assets/buro/buro.jpg 1920w" sizes="(max-width: 680px) 100vw, 20vw" alt="Büro sahnesi" loading="lazy" width="1920" height="1080"><figcaption>Büro.</figcaption></figure>
+        <figure class="shot"><img src="assets/buro/sorgu-960.jpg" srcset="assets/buro/sorgu-960.jpg 960w, assets/buro/sorgu.jpg 1920w" sizes="(max-width: 680px) 100vw, 20vw" alt="Sorgu odası" loading="lazy" width="1920" height="1080"><figcaption>Sorgu odası.</figcaption></figure>
+        <figure class="shot"><img src="assets/buro/ankara-gece-960.jpg" srcset="assets/buro/ankara-gece-960.jpg 960w, assets/buro/ankara-gece.jpg 1920w" sizes="(max-width: 680px) 100vw, 20vw" alt="Gece Ankara" loading="lazy" width="1920" height="1080"><figcaption>Gece Ankara.</figcaption></figure>
       </div>
     </div>
   </article>
 
   <!-- smaller ops as register -->
-  <div class="register">
+  <div class="register" id="diger">
     <h3 class="h3">Diğer dosyalar</h3>
     <table>
       <thead><tr><th scope="col">Proje</th><th scope="col">Ne yapıyor</th><th scope="col">Teknoloji</th></tr></thead>
@@ -215,9 +238,6 @@
         <tr><th scope="row"><a href="https://github.com/hasandemirbag23/yerel-rag-asistani" rel="noopener" target="_blank">Defter</a></th><td>Tamamen çevrimdışı çalışan Türkçe doküman asistanı. Notlarından ilgili bölümleri bulur, kaynak göstererek yanıt verir. PDF, DOCX ve OCR destekli.</td><td>Python, Streamlit, SQLite</td></tr>
         <tr><th scope="row"><a href="https://github.com/hasandemirbag23/CampusConnect" rel="noopener" target="_blank">CampusConnect</a></th><td>Kampüs etkinlikleri, topluluklar, ikinci el ilanlar ve mesajlaşma tek uygulamada.</td><td>React Native, Expo, Firebase</td></tr>
         <tr><th scope="row"><a href="https://github.com/hasandemirbag23/sigara-akciger-solunum-risk" rel="noopener" target="_blank">Solunum risk analizi</a></th><td>Sigara kullanımı ve akciğer ölçümleriyle solunum hastalığı riski. NHANES verisi üzerinde modeller.</td><td>scikit-learn, XGBoost</td></tr>
-        <tr><th scope="row"><a href="https://github.com/hasandemirbag23/3D-ARABA-OYUNU" rel="noopener" target="_blank">3D araba oyunu</a></th><td>Fizik ve kontrolleri olan tarayıcıda 3B yarış oyunu.</td><td>Three.js</td></tr>
-        <tr><th scope="row"><a href="https://github.com/hasandemirbag23/Futbol-Tabu-oyunu" rel="noopener" target="_blank">Futbol Tabu</a></th><td>Zorluk modları ve skor tablosu olan futbol temalı tabu oyunu.</td><td>JavaScript</td></tr>
-        <tr><th scope="row"><a href="https://github.com/hasandemirbag23/sehir-yonetim-api" rel="noopener" target="_blank">Şehir yönetim API</a></th><td>Akıllı şehir yönetim sistemi için REST API, ders projesi.</td><td>Java</td></tr>
       </tbody>
     </table>
   </div>
@@ -263,7 +283,7 @@
     <div><dt>Mobil</dt><dd>React Native, Expo, Flutter, React Navigation, Reanimated, Redux Toolkit, Zustand</dd></div>
     <div><dt>Web ve backend</dt><dd>React, Next.js, Node.js, FastAPI, REST, PostgreSQL, PostGIS, Firebase</dd></div>
     <div><dt>Yapay zeka ve veri</dt><dd>Bilgisayarlı görü, YOLO, DINOv2, PyTorch, Pandas, NumPy, OpenAI ve Gemini entegrasyonu, RAG</dd></div>
-    <div><dt>Oyun</dt><dd>Godot 4, GDScript, Three.js</dd></div>
+    <div><dt>Oyun</dt><dd>Godot 4, GDScript</dd></div>
     <div><dt>Araçlar ve yöntem</dt><dd>Git, GitHub, Postman, Clean Architecture, OOP, Agile ve Scrum</dd></div>
   </dl>
 </section>

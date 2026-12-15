@@ -97,21 +97,18 @@
   const seed = (Math.random() * 1e9) | 0;
   const hero = document.querySelector('.sheet__map');
   const radio = document.querySelector('.radio__map');
-  const heroOpt = { seed, scale: 3.2, grid: 120, gridColor: 'rgba(78,91,59,.22)', line: '#9A7448', animate: true };
+  const heroOpt = { seed, scale: 2.4, grid: 120, gridColor: 'rgba(78,91,59,.22)', line: '#9A7448', animate: true };
   const radioOpt = { seed: seed + 7, scale: 2.6, grid: 120, gridColor: 'rgba(227,230,218,.08)', line: '#7E8A70', animate: false };
 
   const ticks = () => {
     const top = document.querySelector('.sheet__ticks--top');
-    const left = document.querySelector('.sheet__ticks--left');
     const sheet = document.querySelector('.sheet');
     if (!top || !sheet) return;
-    top.innerHTML = ''; left.innerHTML = '';
-    const r = sheet.getBoundingClientRect();
-    for (let x = 120, n = 39; x < r.width - 40; x += 120, n++) {
-      const s = document.createElement('span'); s.style.left = (x - 20) + 'px'; s.textContent = '39°' + String(8 + n - 39).padStart(2, '0') + '′'; top.appendChild(s);
-    }
-    for (let y = 120, n = 0; y < r.height - 40; y += 120) {
-      const s = document.createElement('span'); s.style.top = (y - 20) + 'px'; s.textContent = '38°' + String(44 - n).padStart(2, '0') + '′'; n++; left.appendChild(s);
+    top.innerHTML = '';
+    const w = sheet.getBoundingClientRect().width;
+    for (let x = 120, n = 0; x < w - 40; x += 120, n++) {
+      const s = document.createElement('span'); s.style.left = (x - 20) + 'px';
+      s.textContent = '39°' + String(8 + n).padStart(2, '0') + '′'; top.appendChild(s);
     }
   };
 
@@ -162,6 +159,14 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+
+  /* ---------- videos play only while visible ---------- */
+  document.querySelectorAll('.shot video').forEach(v => {
+    if (reduce) { v.controls = true; return; }
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+    }, { threshold: .35 }).observe(v);
+  });
 
   /* ---------- roadwatch detections appear when in view ---------- */
   const route = document.querySelector('.route');
