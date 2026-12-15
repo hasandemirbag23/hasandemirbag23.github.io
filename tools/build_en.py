@@ -8,7 +8,7 @@ if the Turkish page changed, the script stops and names the string to update.
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://hasandemirbag23.github.io/"
+SITE = "https://hasandemirbag.com.tr/"
 
 # (turkish, english[, expected count])
 T = [
@@ -29,7 +29,7 @@ T = [
      'I build web, mobile and computer vision projects end to end, from the data to the interface. Final-year Software Engineering student at Fırat University.'),
     ('>Projeleri incele<', '>See the projects<'),
     ('Projeleri görmek için kırmızı noktalara tıkla.', 'Click a red marker to see the project.'),
-    ('<link rel="alternate" hreflang="tr" href="https://hasandemirbag23.github.io/">', '<link rel="alternate" hreflang="tr" href="https://hasandemirbag23.github.io/">'),
+    ('<link rel="alternate" hreflang="tr" href="https://hasandemirbag.com.tr/">', '<link rel="alternate" hreflang="tr" href="https://hasandemirbag.com.tr/">'),
     (">CV'yi indir<", '>Download CV<'),
     ('>İletişime geç<', '>Get in touch<'),
     ('aria-label="Haritadaki projeler"', 'aria-label="Projects on the map"'),
