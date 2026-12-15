@@ -51,7 +51,7 @@ T = [
     ('<dt>Eğitim</dt><dd>Milli Savunma Üniversitesi, İngilizce hazırlık<small>2021–2022</small>',
      '<dt>Education</dt><dd>National Defence University, English preparatory year<small>2021–2022</small>'),
     ('<dt>Diller</dt><dd>Türkçe (ana dil), İngilizce (B1)</dd>', '<dt>Languages</dt><dd>Turkish (native), English (B1)</dd>'),
-    ('<dt>Durum</dt><dd class="ok"><span class="pip"></span>Staj ve iş birliğine açık</dd>', '<dt>Status</dt><dd class="ok"><span class="pip"></span>Open to internships and collaboration</dd>'),
+    ('<dt>Durum</dt><dd class="ok"><span class="pip"></span>Proje ve iş tekliflerine açık</dd>', '<dt>Status</dt><dd class="ok"><span class="pip"></span>Open to projects and job offers</dd>'),
     # operations
     ('<h2 id="ops-h" class="h2 ops__title">Harekâtlar</h2>', '<h2 id="ops-h" class="h2 ops__title">Operations</h2>'),
     ('Üzerinde en çok emek verdiğim projeler. Her biri bir dosya: ne için yapıldı, kimle yapıldı, sonunda ne çıktı.',
@@ -157,7 +157,7 @@ T = [
     ('<dt>Araçlar ve yöntem</dt><dd>Git, GitHub, Postman, Clean Architecture, OOP, Agile ve Scrum</dd>', '<dt>Tools and methods</dt><dd>Git, GitHub, Postman, Clean Architecture, OOP, Agile and Scrum</dd>'),
     # contact
     ('<h2 id="radio-h" class="radio__h">Telsiz açık.</h2>', '<h2 id="radio-h" class="radio__h">Channel open.</h2>'),
-    ('Staj, iş birliği ya da bir proje fikri için yazabilirsin. Genelde aynı gün dönerim.', 'Write to me about an internship, a collaboration or a project idea. I usually reply the same day.'),
+    ('Proje ve iş teklifleri için yazabilirsiniz. Genellikle aynı gün dönüş yapıyorum.', 'Feel free to get in touch about projects or job opportunities. I usually reply the same day.'),
     ('>CV (PDF)<', '>CV (PDF, Turkish)<'),
     ('Harita verisi gerçek değildir; her ziyarette yeniden çizilir.', 'The map is not real terrain; it is redrawn on every visit.'),
 ]
