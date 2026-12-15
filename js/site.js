@@ -237,7 +237,7 @@
       spr: sprites[(Math.random() * 2) | 0], fade: .7 + Math.random() * .6, peak: .8,
     });
     const pcx = pr.left + pr.width / 2, pcy = pr.top + pr.height / 2;
-    const T0 = performance.now(), REVEAL = 1.15;
+    const T0 = performance.now(), REVEAL = 1.5;            // after every puff has reached its place
     let revealed = false, leaveAt = 0, raf = 0;
     const ease = (t, tau) => 1 - Math.exp(-t / tau);
     const smooth = t => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
@@ -414,7 +414,12 @@
     dossier.hidden = false;
     document.documentElement.classList.add('has-dossier');
     dossier.querySelector('.dossier__panel').scrollTop = 0;
+    // hide the panel at once (no fade from its last state), so it only ever appears once, at the end
+    const pnl = dossier.querySelector('.dossier__panel');
+    pnl.style.transition = 'none';
     dossier.classList.toggle('is-forming', !!forming);
+    void pnl.offsetWidth;
+    pnl.style.transition = '';
     if (!forming) zoomTo(x, y);
     requestAnimationFrame(() => { dossier.classList.add('is-open'); if (!forming) dossier.querySelector('.dossier__close').focus({ preventScroll: true }); });
     return dossier.querySelector('.dossier__panel');
