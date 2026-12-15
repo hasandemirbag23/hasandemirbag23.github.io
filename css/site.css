@@ -203,7 +203,7 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
 .kunye__intro{max-width:40ch;color:var(--ink-2);font-size:1.15rem;margin:0}
 /* portrait mounted in the dossier like an ID photo */
 .portrait{
-  width:7.5rem;margin:0;padding:.3rem;
+  width:10rem;margin:0;padding:.35rem;
   background:var(--mat);border:1.5px solid var(--ink);transform:rotate(-1.2deg);
 }
 .portrait img{display:block;width:100%;height:auto;border:1px solid var(--ink);filter:saturate(.82) contrast(1.03)}
@@ -363,7 +363,7 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
   .figures{grid-template-columns:1fr}
   .figures li + li{padding-left:0;border-left:0}
   .ledger div{grid-template-columns:1fr;gap:.1rem}
-  .kunye__card{grid-template-columns:5.5rem 1fr;gap:1rem}
+  .kunye__card{grid-template-columns:7.5rem 1fr;gap:1rem}
   .portrait{width:100%;padding:.2rem}
   .shot-row,.shot-row--3{grid-template-columns:1fr}
   .phones{grid-template-columns:1fr 1fr}
