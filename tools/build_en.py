@@ -160,7 +160,6 @@ T = [
     ('<h2 id="radio-h" class="radio__h">Telsiz açık.</h2>', '<h2 id="radio-h" class="radio__h">Channel open.</h2>'),
     ('Proje ve iş teklifleri için yazabilirsiniz. Genellikle aynı gün dönüş yapıyorum.', 'Feel free to get in touch about projects or job opportunities. I usually reply the same day.'),
     ('>CV (PDF)<', '>CV (PDF, Turkish)<'),
-    ('Harita verisi gerçek değildir; her ziyarette yeniden çizilir.', 'The map is not real terrain; it is redrawn on every visit.'),
 ]
 
 
