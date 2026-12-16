@@ -497,8 +497,9 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
   .status__lang{margin-left:0}
   .sheet__hint{left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2 * var(--gutter));font-size:.8rem;padding:.5rem .7rem .5rem .6rem;gap:.5rem}
   .sheet__hint .wp-mark{width:15px;height:15px;border-width:2px}
-  .status__links{gap:.8rem;font-size:.86rem}
-  .status__links li:last-child a{padding:.45rem .6rem}
+  .status{padding:0 .75rem;gap:.6rem}
+  .status__links{flex:1;justify-content:space-between;gap:.4rem;font-size:clamp(.68rem,3.4vw,.86rem)}
+  .status__links li:last-child a{padding:.45rem .5rem}
   .status__lang{padding:.35rem .4rem;font-size:.74rem}
   .nav-long{display:none}
   .nav-short{display:inline}
