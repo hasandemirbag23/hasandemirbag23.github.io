@@ -500,6 +500,7 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
   .register tr{display:block;padding:1rem 0;border-bottom:1px solid #A9AE9F}
   .register th,.register td{display:block;border:0;padding:.15rem 0}
   .status__live{display:none}
+  .radio{min-height:calc(100svh - var(--bar));scroll-margin-top:-1rem}   /* İrtibat fills the screen, nothing of the section above shows */
   .sheet__frame{inset:1.25rem .6rem .6rem}                             /* room for the top coordinates under the menu bar */
   .sheet__ticks{font-size:.6rem}
   .status{gap:.8rem;justify-content:center}
