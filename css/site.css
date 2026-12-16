@@ -468,10 +468,12 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
 /* ---------- responsive ---------- */
 @media (max-width:980px){
   .kunye{grid-template-columns:1fr}
-  .sheet{height:max(calc(100svh - var(--bar)), 46rem)}
+  .sheet{height:max(calc(100svh - var(--bar)), 36rem)}
   .sheet__title{top:clamp(2.5rem,7vh,4rem);transform:none;width:auto;right:var(--gutter);max-width:36rem}
   .sheet__legend{display:none}
-  .waypoints li{left:var(--mx);top:var(--my)}
+  /* dots share the space between the intro text and the hint, so all of them fit the first screen */
+  .waypoints li{left:var(--mx);top:calc(var(--map-top) + (100% - var(--map-top) - 6rem) * var(--mf))}
+  .waypoints{--map-top:24rem}
   .kunye__head,.kunye__card{grid-column:1 / -1}
   .kunye__card{grid-template-columns:13rem minmax(0,1fr);gap:1.75rem}
   .op{grid-template-columns:1fr}
