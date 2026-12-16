@@ -60,7 +60,8 @@
     const cols = Math.ceil(w / cell) + 2, rows = Math.ceil(h / cell) + 2;
     const noise = makeNoise(opt.seed);
     const field = new Float32Array(cols * rows);
-    const sc = opt.scale / Math.max(w, 900);
+    // on a phone the same terrain is shown smaller, not zoomed in
+    const sc = opt.scale / (w < 700 ? w * .72 : Math.max(w, 900));
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
       // a ridge running diagonally gives the sheet a sense of terrain
       const ridge = .18 * Math.sin((i * cell * .6 + j * cell) / w * 2.2);
@@ -68,7 +69,7 @@
     }
 
     // km grid
-    const g = opt.grid;
+    const g = gridOf(w, opt);
     ctx.strokeStyle = opt.gridColor; ctx.lineWidth = 1;
     ctx.beginPath();
     for (let x = g; x < w; x += g) { ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, h); }
@@ -101,6 +102,8 @@
   const heroOpt = { seed, scale: 3.2, grid: 120, gridColor: 'rgba(78,91,59,.22)', line: '#9A7448', animate: true };
   const radioOpt = { seed: seed + 7, scale: 2.6, grid: 120, gridColor: 'rgba(227,230,218,.08)', line: '#7E8A70', animate: false };
 
+  function gridOf(w, opt) { return w < 700 ? Math.round(opt.grid * .75) : opt.grid; }
+
   const ticks = () => {
     const top = document.querySelector('.sheet__ticks--top');
     const left = document.querySelector('.sheet__ticks--left');
@@ -108,13 +111,14 @@
     if (!top || !sheet) return;
     const r = sheet.getBoundingClientRect();
     top.innerHTML = '';
-    for (let x = 120, n = 0; x < r.width - 40; x += 120, n++) {
+    const gs = gridOf(r.width, heroOpt);
+    for (let x = gs, n = 0; x < r.width - 40; x += gs, n++) {
       const s = document.createElement('span'); s.style.left = (x - 20) + 'px';
       s.textContent = '39°' + String(8 + n).padStart(2, '0') + '′'; top.appendChild(s);
     }
     if (!left) return;
     left.innerHTML = '';
-    for (let y = 120, n = 0; y < r.height - 40; y += 120, n++) {
+    for (let y = gs, n = 0; y < r.height - 40; y += gs, n++) {
       const s = document.createElement('span'); s.style.top = (y - 20) + 'px';
       s.textContent = '38°' + String(44 - n).padStart(2, '0') + '′'; left.appendChild(s);
     }
