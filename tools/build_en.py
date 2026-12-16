@@ -151,8 +151,8 @@ T = [
     ('<dt>Diller</dt><dd>JavaScript', '<dt>Languages</dt><dd>JavaScript'),
     ('<dt>Mobil</dt>', '<dt>Mobile</dt>'),
     ('<dt>Web ve backend</dt>', '<dt>Web and backend</dt>'),
-    ('<dt>Yapay zeka</dt><dd>Görüntü işleme, yapay zeka entegrasyonu, RAG</dd>',
-     '<dt>AI</dt><dd>Computer vision, AI integration, RAG</dd>'),
+    ('<dt>Yapay zeka</dt><dd>Görüntü işleme, LLM entegrasyonu, RAG</dd>',
+     '<dt>AI</dt><dd>Computer vision, LLM integration, RAG</dd>'),
     ('<dt>Oyun</dt>', '<dt>Games</dt>'),
     ('<dt>Araçlar</dt>', '<dt>Tools</dt>'),
     # contact
