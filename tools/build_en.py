@@ -35,6 +35,7 @@ T = [
     ('aria-label="Haritadaki projeler"', 'aria-label="Projects on the map"'),
     ('aria-label="Bölümler"', 'aria-label="Sections"'),
     ('aria-label="Başa dön"', 'aria-label="Back to top"'),
+    ('href="#harita">Başa dön <span', 'href="#harita">Back to top <span'),
     ('<li><a href="#kunye">Künye</a></li>', '<li><a href="#kunye">Dossier</a></li>'),
     ('<li><a href="#harekat">Operasyonlar</a></li>', '<li><a href="#harekat">Operations</a></li>'),
     ('<span class="nav-long">Görev çizelgesi</span><span class="nav-short">Çizelge</span>', '<span class="nav-long">Service log</span><span class="nav-short">Log</span>'),
