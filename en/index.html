@@ -118,13 +118,13 @@
         <div><dt>Status</dt><dd>Submitted to TÜBİTAK 2209-A</dd></div>
         <div><dt>Period</dt><dd>September – December 2026</dd></div>
         <div><dt>Unit</dt><dd>Team of 3, Fırat University</dd></div>
-        <div><dt>Result</dt><dd>Tested on 10 matches, ball model mAP50 0.857</dd></div>
+        <div><dt>Result</dt><dd>Tested on 10 real matches</dd></div>
       </dl>
       <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>YOLOv8</li><li>DINOv2</li></ul>
     </header>
     <div class="op__body">
       <p>We turn the corner cameras pitches already have into match statistics, with no device on the players: who is who, how far they ran, their top speed, where on the pitch they played.</p>
-      <p>I built the web prototype with Next.js, React and TypeScript: job queue, mini map and statistics. To measure identity accuracy I wrote a reference labelling tool and multi-user review screens. I generated our own data from unlabelled video and trained the YOLOv8 ball model and the DINOv2 person re-identification model.</p>
+      <p>I built the web prototype with Next.js, React and TypeScript: job queue, mini map and statistics. I wrote labelling tools to verify the results. I generated our own data from unlabelled video and trained the YOLOv8 ball model and the DINOv2 person re-identification model.</p>
       <figure class="shot shot--wide"><video src="../assets/saha/saha-nasil-calisir.mp4" poster="../assets/saha/saha-nasil-calisir.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="How SAHA works: corner camera, AI tracking, player profile"></video><figcaption>Corner camera, AI tracking, player profile.</figcaption></figure>
       <div class="shot-row">
         <figure class="shot"><video src="../assets/saha/saha-mini-harita.mp4" poster="../assets/saha/saha-mini-harita.jpg" width="972" height="632" muted loop playsinline preload="none" aria-label="Mini map of player positions from a real match"></video><figcaption>Player positions from a real match.</figcaption></figure>
@@ -148,7 +148,7 @@
       <ul class="tags"><li>YOLO</li><li>FastAPI</li><li>PostGIS</li><li>React</li><li>React Native</li></ul>
     </header>
     <div class="op__body">
-      <p>I detect potholes and cracks in footage from a vehicle with YOLO and rate their severity. Each detection is stored in PostGIS with its GPS position, and reports from the same spot are matched spatially. The municipality follows the map in a React web panel; drivers get a warning in the React Native app as they approach damage.</p>
+      <p>I detect potholes and cracks in footage from a vehicle with YOLO and rate their severity. Each detection is placed on the map with its location, and the same pothole is never counted twice. The municipality follows the map in a React web panel; drivers get a warning in the React Native app as they approach damage.</p>
       <figure class="route" aria-label="Diagram of the RoadWatch flow">
         <svg viewBox="0 0 720 260" role="img" aria-labelledby="route-t">
           <title id="route-t">Road damage along a route, marked by severity</title>
@@ -201,13 +201,13 @@
       <p class="op__what">A 3D police investigation game set in Ankara</p>
       <dl class="op__meta">
         <div><dt>Status</dt><dd class="live"><span class="pip pip--amber"></span>In development</dd></div>
-        <div><dt>Engine</dt><dd>Godot 4, GDScript, Expo mobile shell</dd></div>
-        <div><dt>Cases</dt><dd>5 cases, each read from a single JSON file</dd></div>
+        <div><dt>Engine</dt><dd>Godot 4, mobile-ready</dd></div>
+        <div><dt>Cases</dt><dd>5 cases</dd></div>
       </dl>
       <a class="btn" href="https://github.com/hasandemirbag23/buro-06" rel="noopener" target="_blank">Source code</a>
     </header>
     <div class="op__body">
-      <p>A case opens at the bureau, you collect evidence at the scene, and in the interrogation room you show the right evidence at the right moment to bring the suspect to a confession. The suspect's stress and pulse show in their facial animation and posture; the interrogation engine is entirely data-driven.</p>
+      <p>A case opens at the bureau, you collect evidence at the scene, and in the interrogation room you show the right evidence at the right moment to bring the suspect to a confession. The suspect's stress and pulse show in their facial animation and posture.</p>
       <figure class="shot shot--wide"><img src="../assets/buro/olay-yeri-960.jpg" srcset="../assets/buro/olay-yeri-960.jpg 960w, ../assets/buro/olay-yeri.jpg 1920w" sizes="(max-width: 980px) 100vw, 60vw" alt="BÜRO 06 crime scene" loading="lazy" width="1920" height="1080"><figcaption>Crime scene.</figcaption></figure>
       <div class="shot-row shot-row--3">
         <figure class="shot"><img src="../assets/buro/buro-960.jpg" srcset="../assets/buro/buro-960.jpg 960w, ../assets/buro/buro.jpg 1920w" sizes="(max-width: 680px) 100vw, 20vw" alt="Bureau scene" loading="lazy" width="1920" height="1080"><figcaption>Bureau.</figcaption></figure>

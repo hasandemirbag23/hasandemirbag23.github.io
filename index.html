@@ -118,13 +118,13 @@
         <div><dt>Durum</dt><dd>TÜBİTAK 2209-A başvurusu yapıldı</dd></div>
         <div><dt>Dönem</dt><dd>Eylül – Aralık 2026</dd></div>
         <div><dt>Birlik</dt><dd>3 kişilik ekip, Fırat Üniversitesi</dd></div>
-        <div><dt>Sonuç</dt><dd>10 maçta sınandı, top modeli mAP50 0,857</dd></div>
+        <div><dt>Sonuç</dt><dd>10 gerçek maçta sınandı</dd></div>
       </dl>
       <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>YOLOv8</li><li>DINOv2</li></ul>
     </header>
     <div class="op__body">
       <p>Halı sahaların zaten taktığı köşe kameralarından, oyunculara hiçbir cihaz takmadan maç istatistiği çıkarıyoruz: kim kimdir, kaç kilometre koştu, en yüksek hızı ne, sahanın neresinde oynadı.</p>
-      <p>Next.js, React ve TypeScript ile web prototipini geliştirdim: iş kuyruğu, mini harita ve istatistikler. Kimlik doğruluğunu ölçmek için referans etiketleme aracı ve çok kullanıcılı doğrulama arayüzleri yazdım. Etiketsiz videodan kendi verimizi üretip YOLOv8 top ve DINOv2 kişi tanıma modellerini eğittim.</p>
+      <p>Next.js, React ve TypeScript ile web prototipini geliştirdim: iş kuyruğu, mini harita ve istatistikler. Sonuçları doğrulamak için etiketleme araçları yazdım. Etiketsiz videodan kendi verimizi üretip YOLOv8 top ve DINOv2 kişi tanıma modellerini eğittim.</p>
       <figure class="shot shot--wide"><video src="assets/saha/saha-nasil-calisir.mp4" poster="assets/saha/saha-nasil-calisir.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="SAHA nasıl çalışır: köşe kamerası, yapay zeka takibi, oyuncu profili"></video><figcaption>Köşe kamerası, yapay zeka takibi, oyuncu profili.</figcaption></figure>
       <div class="shot-row">
         <figure class="shot"><video src="assets/saha/saha-mini-harita.mp4" poster="assets/saha/saha-mini-harita.jpg" width="972" height="632" muted loop playsinline preload="none" aria-label="Gerçek bir maçtan çıkarılan oyuncu konumlarının mini haritası"></video><figcaption>Gerçek bir maçtan çıkarılan oyuncu konumları.</figcaption></figure>
@@ -148,7 +148,7 @@
       <ul class="tags"><li>YOLO</li><li>FastAPI</li><li>PostGIS</li><li>React</li><li>React Native</li></ul>
     </header>
     <div class="op__body">
-      <p>Araçtan çekilen görüntülerde çukur ve çatlakları YOLO ile tespit edip şiddetini değerlendiriyorum. Her tespit GPS konumuyla birlikte PostGIS'e yazılıyor ve aynı noktadan gelen kayıtlar mekânsal olarak eşleştiriliyor. Belediye tarafı React web panelinden haritayı izliyor, sürücü ise React Native uygulamasıyla hasara yaklaşırken uyarı alıyor.</p>
+      <p>Araçtan çekilen görüntülerde çukur ve çatlakları YOLO ile tespit edip şiddetini değerlendiriyorum. Her tespit konumuyla haritaya işleniyor; aynı çukur tekrar tekrar sayılmıyor. Belediye tarafı React web panelinden haritayı izliyor, sürücü ise React Native uygulamasıyla hasara yaklaşırken uyarı alıyor.</p>
       <figure class="route" aria-label="RoadWatch akışının şeması">
         <svg viewBox="0 0 720 260" role="img" aria-labelledby="route-t">
           <title id="route-t">Bir güzergâh üzerinde şiddetine göre işaretlenmiş yol hasarları</title>
@@ -201,13 +201,13 @@
       <p class="op__what">Ankara'da geçen 3B polisiye soruşturma oyunu</p>
       <dl class="op__meta">
         <div><dt>Durum</dt><dd class="live"><span class="pip pip--amber"></span>Geliştiriliyor</dd></div>
-        <div><dt>Motor</dt><dd>Godot 4, GDScript, Expo mobil kabuk</dd></div>
-        <div><dt>Dosyalar</dt><dd>5 vaka, her biri tek bir JSON'dan okunuyor</dd></div>
+        <div><dt>Motor</dt><dd>Godot 4, mobil uyumlu</dd></div>
+        <div><dt>Dosyalar</dt><dd>5 vaka</dd></div>
       </dl>
       <a class="btn" href="https://github.com/hasandemirbag23/buro-06" rel="noopener" target="_blank">Kaynak kodu</a>
     </header>
     <div class="op__body">
-      <p>Büroda dosya açılıyor, olay yerinde deliller toplanıyor, sorgu odasında doğru delili doğru anda gösterip şüpheliyi itirafa götürüyorsun. Şüphelinin stres ve nabız değeri yüz animasyonuna ve duruşuna yansıyor; sorgu motoru tamamen veriden besleniyor.</p>
+      <p>Büroda dosya açılıyor, olay yerinde deliller toplanıyor, sorgu odasında doğru delili doğru anda gösterip şüpheliyi itirafa götürüyorsun. Şüphelinin stres ve nabız değeri yüz animasyonuna ve duruşuna yansıyor.</p>
       <figure class="shot shot--wide"><img src="assets/buro/olay-yeri-960.jpg" srcset="assets/buro/olay-yeri-960.jpg 960w, assets/buro/olay-yeri.jpg 1920w" sizes="(max-width: 980px) 100vw, 60vw" alt="BÜRO 06 olay yeri sahnesi" loading="lazy" width="1920" height="1080"><figcaption>Olay yeri.</figcaption></figure>
       <div class="shot-row shot-row--3">
         <figure class="shot"><img src="assets/buro/buro-960.jpg" srcset="assets/buro/buro-960.jpg 960w, assets/buro/buro.jpg 1920w" sizes="(max-width: 680px) 100vw, 20vw" alt="Büro sahnesi" loading="lazy" width="1920" height="1080"><figcaption>Büro.</figcaption></figure>
