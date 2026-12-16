@@ -234,6 +234,12 @@ html.has-dossier{overflow:hidden}
 .dossier.has-smoke .dossier__goto{color:var(--night-ink)}
 .dossier.has-smoke .dossier__goto:hover{color:#F0A08C}
 .dossier.has-smoke .pip{box-shadow:none}
+/* the RoadWatch diagram drawn at night: no light mount, the road and labels light on the cloud */
+.dossier.has-smoke .dossier__stage > .dossier__svg{background:transparent;border:0;padding:0}
+.dossier.has-smoke .dossier__svg .route__road{stroke:rgba(217,221,207,.16)}
+.dossier.has-smoke .dossier__svg .route__lane{stroke:rgba(217,221,207,.55)}
+.dossier.has-smoke .dossier__svg .sev{fill:rgba(14,17,14,.55)}
+.dossier.has-smoke .dossier__svg text{fill:var(--night-ink)}
 
 @media (max-width:980px){
   .dossier{grid-template-columns:1fr}
