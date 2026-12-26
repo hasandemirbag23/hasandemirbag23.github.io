@@ -518,6 +518,8 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  const top = document.getElementById('harita');
+  if (top) io.observe(top); // no link of its own: back on the map, nothing is marked
 
   /* ---------- videos play only while visible ---------- */
   document.querySelectorAll('.shot video').forEach(v => {

@@ -286,10 +286,10 @@ html.has-dossier{overflow:hidden}
 }
 .status__mark{font:800 1.6rem/1 var(--f-display);text-decoration:none;letter-spacing:.02em}
 .status__links{display:flex;align-items:center;gap:1.9rem;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
-.status__links a{text-decoration:none;white-space:nowrap;padding:.35rem 0;border-bottom:2px solid transparent;opacity:.82;transition:opacity .2s,border-color .2s}
+.status__links a{display:block;text-decoration:none;white-space:nowrap;padding:calc(.35rem + 2px) 0 .35rem;border-bottom:2px solid transparent;opacity:.82;transition:opacity .2s,border-color .2s}
 .status__links a:hover,.status__links a[aria-current="true"]{opacity:1;border-color:var(--signal)}
-.status__links li:last-child a{opacity:1;background:var(--signal);border:0;padding:.55rem 1rem;color:var(--paper)}
-.status__links li:last-child a:hover,.status__links li:last-child a[aria-current="true"]{background:var(--paper);color:var(--ink)}
+.status__links li:last-child a{opacity:1;background-color:var(--signal);border:0;padding:.5rem 1rem;line-height:1.5;color:var(--paper)}
+.status__links li:last-child a:hover,.status__links li:last-child a[aria-current="true"]{background-color:var(--paper);color:var(--ink)}
 .nav-short{display:none}
 .status__lang{
   margin-left:auto;font:500 .8rem/1 var(--f-mono);text-decoration:none;
@@ -491,10 +491,15 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
   .status__lang{margin-left:0}
   .sheet__hint{left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2 * var(--gutter));font-size:.8rem;padding:.5rem .7rem .5rem .6rem;gap:.5rem}
   .sheet__hint .wp-mark{width:15px;height:15px;border-width:2px}
-  .status{padding:0 .75rem;gap:.6rem}
-  .status__links{flex:1;justify-content:space-between;gap:.4rem;font-size:clamp(.68rem,3.4vw,.86rem)}
-  .status__links li:last-child a{padding:.45rem .5rem}
-  .status__lang{padding:.35rem .4rem;font-size:.74rem}
+  /* one row: condensed type buys size, every link fills the bar's height as a touch target */
+  .status{padding:0 .6rem 0 .3rem;gap:.35rem}
+  .status__links{flex:1;align-self:stretch;align-items:stretch;justify-content:space-between;gap:0;font:700 clamp(.8rem,4.1vw,1.25rem)/1 var(--f-display);letter-spacing:.01em}
+  .status__links li{display:flex;align-items:center}
+  .status__links a{display:flex;align-items:center;height:100%;padding:0 .3rem;border:solid transparent;border-width:.5rem 0;background-clip:padding-box;opacity:.9}
+  .status__links li:last-child a{padding:0 .6rem;border:solid transparent;border-width:.5rem 0;background-clip:padding-box}
+  /* you are here: the current section's tab is filled, like a lit key */
+  .status__links li a[aria-current="true"]{background-color:var(--paper);border-color:transparent;color:var(--ink);opacity:1}
+  .status__lang{display:grid;place-items:center;height:2.5rem;padding:0 .5rem;font-size:.8rem}
   .nav-long{display:none}
   .nav-short{display:inline}
   .sheet__actions{gap:.45rem}
