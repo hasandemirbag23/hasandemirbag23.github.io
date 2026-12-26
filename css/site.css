@@ -494,8 +494,10 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
   /* one row: condensed type buys size, every link fills the bar's height as a touch target */
   .status{padding:0 .6rem 0 .3rem;gap:.35rem}
   .status__links{flex:1;align-self:stretch;align-items:stretch;justify-content:space-between;gap:0;font:700 clamp(.8rem,4.1vw,1.25rem)/1 var(--f-display);letter-spacing:.01em}
-  .status__links li{display:flex;align-items:center}
-  .status__links a{display:flex;align-items:center;height:100%;padding:0 .3rem;border:solid transparent;border-width:.5rem 0;background-clip:padding-box;opacity:.9}
+  .status__links li{position:relative;display:flex;flex:1 1 auto}
+  .status__links li + li:not(:last-child)::before{content:"";position:absolute;left:0;top:50%;width:1px;height:1.5rem;margin-top:-.75rem;background:rgba(227,230,218,.45)}
+  .status__links li:has([aria-current]) + li:not(:last-child)::before{display:none}
+  .status__links a{display:flex;flex:1;align-items:center;justify-content:center;height:100%;padding:0 .3rem;border:solid transparent;border-width:.5rem 0;background-clip:padding-box;opacity:1}
   .status__links li:last-child a{padding:0 .6rem;border:solid transparent;border-width:.5rem 0;background-clip:padding-box}
   /* you are here: the current section's tab is filled, like a lit key */
   .status__links li a[aria-current="true"]{background-color:var(--paper);border-color:transparent;color:var(--ink);opacity:1}
