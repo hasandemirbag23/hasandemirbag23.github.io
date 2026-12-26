@@ -18,7 +18,7 @@
       const a = v(xi, yi), b = v(xi + 1, yi), c = v(xi, yi + 1), d = v(xi + 1, yi + 1);
       return a + (b - a) * u + (c - a) * w + (a - b - c + d) * u * w;
     };
-    return (x, y) => { let t = 0, amp = .55, f = 1; for (let o = 0; o < 5; o++) { t += n(x * f, y * f) * amp; amp *= .5; f *= 2.03; } return t; };
+    return (x, y, oct = 5) => { let t = 0, amp = .55, f = 1; for (let o = 0; o < oct; o++) { t += n(x * f, y * f) * amp; amp *= .5; f *= 2.03; } return t; };
   }
 
   /* ---------- marching squares ---------- */
@@ -56,16 +56,17 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
-    const cell = w < 700 ? 7 : 9;
+    // the finest noise layer must stay well wider than a cell, or the lines turn jagged
+    const phone = w < 700, cell = phone ? 4 : 9, oct = phone ? 3 : 5;
     const cols = Math.ceil(w / cell) + 2, rows = Math.ceil(h / cell) + 2;
     const noise = makeNoise(opt.seed);
     const field = new Float32Array(cols * rows);
     // on a phone the same terrain is shown smaller, not zoomed in
-    const sc = opt.scale / (w < 700 ? w * .72 : Math.max(w, 900));
+    const sc = opt.scale / (phone ? w * .85 : Math.max(w, 900));
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
       // a ridge running diagonally gives the sheet a sense of terrain
       const ridge = .18 * Math.sin((i * cell * .6 + j * cell) / w * 2.2);
-      field[j * cols + i] = noise(i * cell * sc, j * cell * sc) + ridge;
+      field[j * cols + i] = noise(i * cell * sc, j * cell * sc, oct) + ridge;
     }
 
     // km grid
@@ -131,12 +132,16 @@
     ticks();
   };
   draw(true);
-  let rt, lastW = innerWidth;
-  addEventListener('resize', () => {
-    if (innerWidth === lastW) return; // ignore mobile URL-bar height changes
-    lastW = innerWidth;
-    clearTimeout(rt); rt = setTimeout(() => draw(false), 180);
+  // redraw whenever a map's own box changes, so it is never left stretched;
+  // the boxes use svh, so the mobile URL bar sliding away does not trigger this
+  let rt;
+  const boxes = () => [hero, radio].map(c => c ? c.clientWidth + 'x' + c.clientHeight : '').join();
+  let drawn = boxes();
+  const ro = new ResizeObserver(() => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { const b = boxes(); if (b !== drawn) { drawn = b; draw(false); } }, 180);
   });
+  [hero, radio].forEach(c => c && ro.observe(c));
 
   /* ---------- crosshair with coordinates ---------- */
   const sheet = document.querySelector('.sheet');
