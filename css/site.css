@@ -23,7 +23,7 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 1rem)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) - 1px)}
 body{
   margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);
   font:400 1.0625rem/1.65 var(--f-body);
@@ -435,6 +435,8 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
 .kit__grid dd{margin:0;opacity:.9}
 
 /* ---------- irtibat ---------- */
+/* the last section always fills the screen, so jumping to it never leaves the previous one showing */
+.radio{min-height:calc(100svh - var(--bar) + 2px);display:flex;flex-direction:column}
 .radio{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);padding-bottom:0}
 .radio__map{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
 .radio__inner{position:relative;max-width:60rem;padding-bottom:clamp(4rem,10vw,7rem)}
@@ -448,7 +450,7 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
 .radio__links{list-style:none;padding:0;margin:2.5rem 0 0;display:flex;flex-wrap:wrap;gap:.75rem}
 .radio__links a{display:inline-block;padding:.65rem 1rem;border:1.5px solid #5B6557;text-decoration:none}
 @media (hover:hover){.radio__links a:hover{border-color:var(--paper);background:var(--paper);color:var(--ink)}}
-.foot{position:relative;border-top:1px solid #3A4239;padding:1.25rem 0;font-size:.82rem;color:#8F988A}
+.foot{position:relative;margin-top:auto;border-top:1px solid #3A4239;padding:1.25rem 0;font-size:.82rem;color:#8F988A}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem}
 .foot p{margin:0}
 .foot__top{flex:none;color:var(--paper);text-decoration:none;font-size:.9rem;padding:.55rem .85rem;border:1.5px solid #5B6557;white-space:nowrap}
@@ -489,8 +491,6 @@ section{padding:clamp(4rem,10vw,8.5rem) var(--gutter)}
   .register tr{display:block;padding:1rem 0;border-bottom:1px solid #A9AE9F}
   .register th,.register td{display:block;border:0;padding:.15rem 0}
   .status__live{display:none}
-  .radio{min-height:calc(100svh - var(--bar));scroll-margin-top:-1rem;display:flex;flex-direction:column}
-  .radio .foot{margin-top:auto}                                          /* copyright line sits at the bottom of the screen */
   .radio__inner{padding-bottom:2.5rem}   /* İrtibat fills the screen, nothing of the section above shows */
   .sheet__frame{inset:1.25rem .6rem .6rem}                             /* room for the top coordinates under the menu bar */
   .sheet__ticks{font-size:.6rem}
