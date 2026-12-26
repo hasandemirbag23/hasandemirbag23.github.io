@@ -150,8 +150,7 @@
     </header>
     <div class="op__body">
       <p>Araç içinden telefonla çekilen videolarda çatlak ve çukurları YOLO ile bulan, haritaya işleyen bir sistem geliştiriyorum. Bakım ekipleri için hazırladığım web panelinde hasarlar türüne ve şiddetine göre süzülebiliyor. Sürücüyü hasara yaklaşırken uyaracak React Native uygulaması sıradaki aşamalardan.</p>
-      <p>Dört hasar sınıfı için 35.984 görüntülük RDD2022 alt kümesinde üç YOLO modelini eğitip karşılaştırdım. En iyi sonucu, en az parametreli olan YOLO26n verdi: test görüntülerinde mAP@0.5 değeri 0,563. Elazığ'da sekiz video çektim, seçtiğim 99 kareyi etiketledim.</p>
-      <p>Aynı hasar her karede yeniden sayılmasın diye ByteTrack ile takip ediliyor. FastAPI ve PostGIS backend'inin ilk sürümü hazır. Elazığ'daki ön denemede model çatlakları buldu ama kilit parke yollarda yanıldı; sırada yerel görüntülerle iyileştirme ve saha testleri var.</p>
+      <p>Üç YOLO modelini 35.984 yol görüntüsüyle eğitip karşılaştırdım, en iyi sonucu YOLO26n verdi. Backend ve web panelinin ilk sürümü hazır; sırada Elazığ'da saha testleri var.</p>
       <figure class="shot shot--wide"><img src="assets/roadwatch/panel-harita.jpg" alt="RoadWatch web panelinde Elazığ haritası, hasar türü ve şiddet filtreleri" loading="lazy" width="1600" height="1000"><figcaption>Web paneli: hasarlar türüne ve şiddetine göre haritada. Kayıtlar örnek veri.</figcaption></figure>
       <div class="shot-row shot-row--4x3">
         <figure class="shot"><img src="assets/roadwatch/elazig-tespit.jpg" alt="Modelin Elazığ yollarında bulduğu boyuna ve timsah sırtı çatlaklar" loading="lazy" width="1200" height="901"><figcaption>YOLO26n'in Elazığ videolarında doğru bulduğu çatlaklar.</figcaption></figure>
