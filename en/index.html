@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261216151728">
+<link rel="stylesheet" href="../css/site.css?v=20261226213000">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Hasan Hüseyin Demirbağ","jobTitle":"Full Stack Developer","url":"https://hasandemirbag.com.tr/","image":"https://hasandemirbag.com.tr/assets/og.png","alumniOf":[{"@type":"CollegeOrUniversity","name":"Fırat Üniversitesi"},{"@type":"CollegeOrUniversity","name":"Milli Savunma Üniversitesi"}],"knowsAbout":["React","React Native","Next.js","TypeScript","Node.js","FastAPI","Flutter","Computer vision","YOLO","PostGIS"],"sameAs":["https://github.com/hasandemirbag23","https://www.linkedin.com/in/hasan-h%C3%BCseyin-demirba%C4%9F-7b122b296","https://www.instagram.com/hsndmrb0/"]}
 </script>
@@ -143,27 +143,20 @@
         <div><dt>Status</dt><dd class="live"><span class="pip pip--amber"></span>In progress, graduation project</dd></div>
         <div><dt>Period</dt><dd>November 2026 – May 2027</dd></div>
         <div><dt>Unit</dt><dd>Fırat University</dd></div>
+        <div><dt>Model</dt><dd>YOLO26n, test mAP@0.5 of 0.563</dd></div>
         <div><dt>Objective</dt><dd>Find the damage, rate it, map it, warn the driver</dd></div>
       </dl>
-      <ul class="tags"><li>YOLO</li><li>FastAPI</li><li>PostGIS</li><li>React</li><li>React Native</li></ul>
+      <ul class="tags"><li>YOLO26</li><li>FastAPI</li><li>PostGIS</li><li>React</li><li>React Native</li></ul>
     </header>
     <div class="op__body">
-      <p>I detect potholes and cracks in footage from a vehicle with YOLO and rate their severity. Each detection is placed on the map with its location, and the same pothole is never counted twice. The municipality follows the map in a React web panel; drivers get a warning in the React Native app as they approach damage.</p>
-      <figure class="route" aria-label="Diagram of the RoadWatch flow">
-        <svg viewBox="0 0 720 260" role="img" aria-labelledby="route-t">
-          <title id="route-t">Road damage along a route, marked by severity</title>
-          <path class="route__road" d="M20 210 C 140 200, 170 90, 300 110 S 470 230, 560 150 S 680 40, 705 50"/>
-          <path class="route__lane" d="M20 210 C 140 200, 170 90, 300 110 S 470 230, 560 150 S 680 40, 705 50"/>
-          <g class="route__hits">
-            <g transform="translate(122 186)"><rect x="-13" y="-13" width="26" height="26" class="sev sev--1"/><text y="-20">0.41</text></g>
-            <g transform="translate(236 104)"><rect x="-13" y="-13" width="26" height="26" class="sev sev--3"/><text y="-20">0.88</text></g>
-            <g transform="translate(402 170)"><rect x="-13" y="-13" width="26" height="26" class="sev sev--2"/><text y="-20">0.63</text></g>
-            <g transform="translate(560 150)"><rect x="-13" y="-13" width="26" height="26" class="sev sev--3"/><text y="-20">0.92</text></g>
-            <g transform="translate(662 64)"><rect x="-13" y="-13" width="26" height="26" class="sev sev--1"/><text y="-20">0.37</text></g>
-          </g>
-        </svg>
-        <figcaption>Schematic: each box is a detection, colour shows severity. Real screens will follow when the project is finished.</figcaption>
-      </figure>
+      <p>I am building a system that finds cracks and potholes with YOLO in videos shot on a phone inside a car, and puts them on a map. The web panel I am building for maintenance crews can filter the damage by type and severity. The React Native app that will warn drivers as they approach damage is one of the next stages.</p>
+      <p>I trained and compared three YOLO models on a 35,984-image subset of RDD2022 covering four damage classes. YOLO26n, the one with the fewest parameters, came out best, with an mAP@0.5 of 0.563 on the test images. I also shot eight videos in Elazığ and labelled 99 frames picked from them.</p>
+      <p>ByteTrack follows each damage across frames so it is not counted again in every one. The first version of the FastAPI and PostGIS backend is ready. In a first trial in Elazığ the model found cracks but made mistakes on interlocking paving; next come fine-tuning on local images and field tests.</p>
+      <figure class="shot shot--wide"><img src="../assets/roadwatch/panel-harita.jpg" alt="Map of Elazığ in the RoadWatch web panel, with damage type and severity filters" loading="lazy" width="1600" height="1000"><figcaption>Web panel: damage on the map by type and severity. The records are sample data.</figcaption></figure>
+      <div class="shot-row shot-row--4x3">
+        <figure class="shot"><img src="../assets/roadwatch/elazig-tespit.jpg" alt="Longitudinal and alligator cracks the model found on roads in Elazığ" loading="lazy" width="1200" height="901"><figcaption>Cracks YOLO26n found correctly in the Elazığ videos.</figcaption></figure>
+        <figure class="shot"><img src="../assets/roadwatch/elazig-etiket.jpg" alt="Hand-checked crack and pothole labels on frames from Elazığ" loading="lazy" width="1200" height="901"><figcaption>Samples from the Elazığ frames I labelled.</figcaption></figure>
+      </div>
     </div>
   </article>
 
@@ -286,6 +279,6 @@
 </section>
 
 </main>
-<script src="../js/site.js?v=20261216151728" defer></script>
+<script src="../js/site.js?v=20261226213000" defer></script>
 </body>
 </html>

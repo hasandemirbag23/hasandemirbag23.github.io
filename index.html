@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261216151728">
+<link rel="stylesheet" href="css/site.css?v=20261226213000">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Hasan Hüseyin Demirbağ","jobTitle":"Full Stack Developer","url":"https://hasandemirbag.com.tr/","image":"https://hasandemirbag.com.tr/assets/og.png","alumniOf":[{"@type":"CollegeOrUniversity","name":"Fırat Üniversitesi"},{"@type":"CollegeOrUniversity","name":"Milli Savunma Üniversitesi"}],"knowsAbout":["React","React Native","Next.js","TypeScript","Node.js","FastAPI","Flutter","Computer vision","YOLO","PostGIS"],"sameAs":["https://github.com/hasandemirbag23","https://www.linkedin.com/in/hasan-h%C3%BCseyin-demirba%C4%9F-7b122b296","https://www.instagram.com/hsndmrb0/"]}
 </script>
@@ -143,27 +143,20 @@
         <div><dt>Durum</dt><dd class="live"><span class="pip pip--amber"></span>Sürüyor, bitirme projesi</dd></div>
         <div><dt>Dönem</dt><dd>Kasım 2026 – Mayıs 2027</dd></div>
         <div><dt>Birlik</dt><dd>Fırat Üniversitesi</dd></div>
+        <div><dt>Model</dt><dd>YOLO26n, test mAP@0.5 değeri 0,563</dd></div>
         <div><dt>Hedef</dt><dd>Hasarı bul, şiddetini ölç, haritaya işle, sürücüyü uyar</dd></div>
       </dl>
-      <ul class="tags"><li>YOLO</li><li>FastAPI</li><li>PostGIS</li><li>React</li><li>React Native</li></ul>
+      <ul class="tags"><li>YOLO26</li><li>FastAPI</li><li>PostGIS</li><li>React</li><li>React Native</li></ul>
     </header>
     <div class="op__body">
-      <p>Araçtan çekilen görüntülerde çukur ve çatlakları YOLO ile tespit edip şiddetini değerlendiriyorum. Her tespit konumuyla haritaya işleniyor; aynı çukur tekrar tekrar sayılmıyor. Belediye tarafı React web panelinden haritayı izliyor, sürücü ise React Native uygulamasıyla hasara yaklaşırken uyarı alıyor.</p>
-      <figure class="route" aria-label="RoadWatch akışının şeması">
-        <svg viewBox="0 0 720 260" role="img" aria-labelledby="route-t">
-          <title id="route-t">Bir güzergâh üzerinde şiddetine göre işaretlenmiş yol hasarları</title>
-          <path class="route__road" d="M20 210 C 140 200, 170 90, 300 110 S 470 230, 560 150 S 680 40, 705 50"/>
-          <path class="route__lane" d="M20 210 C 140 200, 170 90, 300 110 S 470 230, 560 150 S 680 40, 705 50"/>
-          <g class="route__hits">
-            <g transform="translate(122 186)"><rect x="-13" y="-13" width="26" height="26" class="sev sev--1"/><text y="-20">0,41</text></g>
-            <g transform="translate(236 104)"><rect x="-13" y="-13" width="26" height="26" class="sev sev--3"/><text y="-20">0,88</text></g>
-            <g transform="translate(402 170)"><rect x="-13" y="-13" width="26" height="26" class="sev sev--2"/><text y="-20">0,63</text></g>
-            <g transform="translate(560 150)"><rect x="-13" y="-13" width="26" height="26" class="sev sev--3"/><text y="-20">0,92</text></g>
-            <g transform="translate(662 64)"><rect x="-13" y="-13" width="26" height="26" class="sev sev--1"/><text y="-20">0,37</text></g>
-          </g>
-        </svg>
-        <figcaption>Şematik gösterim: her kutu bir tespit, renk şiddeti gösterir. Gerçek ekranları proje tamamlanınca ekleyeceğim.</figcaption>
-      </figure>
+      <p>Araç içinden telefonla çekilen videolarda çatlak ve çukurları YOLO ile bulan, haritaya işleyen bir sistem geliştiriyorum. Bakım ekipleri için hazırladığım web panelinde hasarlar türüne ve şiddetine göre süzülebiliyor. Sürücüyü hasara yaklaşırken uyaracak React Native uygulaması sıradaki aşamalardan.</p>
+      <p>Dört hasar sınıfı için 35.984 görüntülük RDD2022 alt kümesinde üç YOLO modelini eğitip karşılaştırdım. En iyi sonucu, en az parametreli olan YOLO26n verdi: test görüntülerinde mAP@0.5 değeri 0,563. Elazığ'da sekiz video çektim, seçtiğim 99 kareyi etiketledim.</p>
+      <p>Aynı hasar her karede yeniden sayılmasın diye ByteTrack ile takip ediliyor. FastAPI ve PostGIS backend'inin ilk sürümü hazır. Elazığ'daki ön denemede model çatlakları buldu ama kilit parke yollarda yanıldı; sırada yerel görüntülerle iyileştirme ve saha testleri var.</p>
+      <figure class="shot shot--wide"><img src="assets/roadwatch/panel-harita.jpg" alt="RoadWatch web panelinde Elazığ haritası, hasar türü ve şiddet filtreleri" loading="lazy" width="1600" height="1000"><figcaption>Web paneli: hasarlar türüne ve şiddetine göre haritada. Kayıtlar örnek veri.</figcaption></figure>
+      <div class="shot-row shot-row--4x3">
+        <figure class="shot"><img src="assets/roadwatch/elazig-tespit.jpg" alt="Modelin Elazığ yollarında bulduğu boyuna ve timsah sırtı çatlaklar" loading="lazy" width="1200" height="901"><figcaption>YOLO26n'in Elazığ videolarında doğru bulduğu çatlaklar.</figcaption></figure>
+        <figure class="shot"><img src="assets/roadwatch/elazig-etiket.jpg" alt="Elazığ karelerinde elle denetlenmiş çatlak ve çukur etiketleri" loading="lazy" width="1200" height="901"><figcaption>Etiketlediğim Elazığ karelerinden örnekler.</figcaption></figure>
+      </div>
     </div>
   </article>
 
@@ -286,6 +279,6 @@
 </section>
 
 </main>
-<script src="js/site.js?v=20261216151728" defer></script>
+<script src="js/site.js?v=20261226213000" defer></script>
 </body>
 </html>

@@ -331,8 +331,6 @@
       const cap = fig.querySelector('figcaption')?.textContent.trim() || '';
       const v = fig.querySelector('video');
       if (v) { out.push({ kind: 'video', src: v.getAttribute('src'), poster: v.getAttribute('poster'), label: v.getAttribute('aria-label') || cap, cap }); return; }
-      const svg = fig.querySelector('svg');
-      if (svg) { out.push({ kind: 'svg', node: svg, label: cap, cap }); return; }
       const imgs = fig.querySelectorAll('img');
       imgs.forEach(im => out.push({ kind: 'img', img: im, label: im.alt, cap: imgs.length > 1 ? im.alt : cap }));
     });
@@ -349,11 +347,6 @@
       Object.assign(node, { src: s.src, poster: s.poster || '', muted: true, loop: true, playsInline: true, autoplay: !reduce, controls: reduce });
       node.setAttribute('aria-label', s.label);
       if (!reduce) node.play().catch(() => {});
-    } else if (s.kind === 'svg') {
-      node = document.createElement('div'); node.className = 'route is-on dossier__svg';
-      node.appendChild(s.node.cloneNode(true));
-      node.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-      node.querySelector('svg').removeAttribute('aria-labelledby'); node.querySelector('svg').setAttribute('aria-label', s.label);
     } else {
       node = s.img.cloneNode(true); node.loading = 'eager';
       if (node.srcset) node.sizes = '(max-width: 980px) 100vw, 46rem';
@@ -528,17 +521,4 @@
       if (en.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
     }, { threshold: .35 }).observe(v);
   });
-
-  /* ---------- roadwatch detections appear when in view ---------- */
-  const route = document.querySelector('.route');
-  if (route) {
-    const road = route.querySelector('.route__road');
-    const len = road.getTotalLength();
-    [.13, .33, .55, .74, .93].forEach((f, i) => {
-      const g = route.querySelectorAll('.route__hits > g')[i];
-      const p = road.getPointAtLength(len * f);
-      if (g) g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
-    });
-  }
-  if (route) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { route.classList.add('is-on'); o.disconnect(); } }, { threshold: .5 }).observe(route);
 })();
